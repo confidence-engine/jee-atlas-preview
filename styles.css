@@ -182,6 +182,8 @@ body.is-exam .mobile-dock { display: none !important; }
 }
 
 .btn--sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+.btn--ghost-accent { background: var(--accent-soft); border-color: rgba(255, 122, 24, 0.42); color: #ffb876; }
+.btn--ghost-accent:hover { background: rgba(255, 122, 24, 0.22); border-color: var(--accent); color: var(--ink); }
 
 .view-shell { min-height: calc(100dvh - 120px); }
 .page-band { padding-block: 38px 72px; }
@@ -509,6 +511,52 @@ body.is-exam .mobile-dock { display: none !important; }
 .starter-card strong { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--ink); }
 .starter-dur { font-size: 13px; color: var(--muted); }
 
+/* ==================== LANDING 3D ATLAS & FEEDBACK ENGINE ==================== */
+.landing-atlas-band { padding: 8px 0 42px; }
+.feedback-band { padding: 12px 0 64px; }
+
+#start-atlas-slot .globe-box { height: 460px; }
+
+.fb-queue { display: flex; flex-direction: column; gap: 10px; }
+.fb-queue--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.fb-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(8, 10, 15, 0.6);
+  border: 1px solid var(--border);
+}
+
+.fb-row.is-top {
+  border-color: rgba(255, 122, 24, 0.45);
+  background: linear-gradient(90deg, rgba(255, 122, 24, 0.12), rgba(8, 10, 15, 0.6));
+}
+
+.fb-rank { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-hi); }
+.fb-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.fb-action { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+.fb-meta { font-size: 11.5px; color: var(--muted); }
+
+.diag-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+.diag-concept { background: rgba(251, 113, 133, 0.16); color: var(--bad); }
+.diag-speed { background: var(--phys-soft); color: var(--phys); }
+.diag-confidence { background: var(--accent-soft); color: #ffb876; }
+.diag-strong { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+
+.cutoff-mini-track { position: relative; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+.cutoff-mini-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width 360ms var(--ease); }
+.cutoff-mini-needle { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+
 /* ==================== DYNAMIC MOCK STUDIO ==================== */
 .mock-studio-grid {
   display: grid;
@@ -648,6 +696,7 @@ body.is-exam .mobile-dock { display: none !important; }
 .tilt-card:hover { border-color: var(--border-hi); }
 .span-7 { grid-column: span 7; }
 .span-5 { grid-column: span 5; }
+.span-12 { grid-column: span 12; }
 .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tile-head h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 700; }
 .tile-tag { font-size: 12px; color: var(--muted); font-weight: 500; }
@@ -724,18 +773,18 @@ body.is-exam .mobile-dock { display: none !important; }
 
 @media (max-width: 1024px) {
   .hero-grid, .atlas-arena, .mock-studio-grid, .exam-body { grid-template-columns: minmax(0, 1fr); }
-  .span-7, .span-5 { grid-column: span 12; }
-  .starter-cards, .topic-pick-grid, .results-hero, .res-insights, .pricing-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-7, .span-5, .span-12 { grid-column: span 12; }
+  .starter-cards, .topic-pick-grid, .results-hero, .res-insights, .pricing-grid--two, .fb-queue--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-pills { display: none; }
   .blueprint-card { position: static; }
   .mobile-dock { display: grid; }
   .foot { padding-bottom: 84px; }
-  .globe-box { height: 420px; }
+  #start-atlas-slot .globe-box, .globe-box { height: 420px; }
 }
 
 @media (max-width: 640px) {
   .wrap { padding-inline: 16px; }
-  .q-opts, .starter-cards, .topic-pick-grid, .results-hero, .res-insights, .pricing-grid--two { grid-template-columns: minmax(0, 1fr); }
+  .q-opts, .starter-cards, .topic-pick-grid, .results-hero, .res-insights, .pricing-grid--two, .fb-queue--grid { grid-template-columns: minmax(0, 1fr); }
   .hud-label { display: none; }
 }
 

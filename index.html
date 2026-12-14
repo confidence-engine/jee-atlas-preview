@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JEE Atlas — 3D JEE Mastery &amp; Dynamic Mocks</title>
-  <meta name="description" content="10-question JEE starter check, topic dynamic mocks, 3D syllabus globe, and live selection odds.">
+  <meta name="description" content="10-question JEE starter check, 3D syllabus atlas, feedback engine diagnosing weak patterns, dynamic mocks, and live selection odds.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
@@ -43,7 +43,7 @@
   </header>
 
   <main class="view-shell">
-    <!-- ==================== VIEW 1: START (3D HERO + 3D FLIP CARD + #/start DIAGNOSTIC) ==================== -->
+    <!-- ==================== VIEW 1: START (HERO + #/start + 3D ATLAS + FEEDBACK ENGINE) ==================== -->
     <div id="view-start" class="app-view">
       <section class="hero">
         <div class="hero-backdrop" aria-hidden="true">
@@ -53,10 +53,10 @@
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <h1>Crack JEE on what repeats.</h1>
-            <p class="hero-sub">Topic dynamic mocks &amp; live selection odds from 10 years of papers.</p>
+            <p class="hero-sub">Topic dynamic mocks, a live feedback engine that pinpoints weak patterns, and real-time selection odds.</p>
             <div class="hero-cta-row">
               <a class="btn btn--primary" href="#mocks">Build Dynamic Mock</a>
-              <a class="btn" href="#atlas">Spin 3D Atlas</a>
+              <button class="btn" type="button" id="hero-spin-btn">Spin 3D Atlas</button>
             </div>
           </div>
 
@@ -77,7 +77,7 @@
                 <p class="q-stem" id="q-stem"></p>
                 <div class="q-opts" id="q-opts"></div>
                 <div class="card-foot">
-                  <span class="num">+4 / -1 · Live Odds</span>
+                  <span class="num">+4 / -1 · Live Feedback</span>
                   <span>Keys <span class="kbd">1</span>–<span class="kbd">4</span></span>
                 </div>
               </div>
@@ -100,7 +100,7 @@
         </div>
       </section>
 
-      <!-- Original #/start Soul: 10-Question Free Starter Diagnostic -->
+      <!-- Original #/start Diagnostic Strip -->
       <section class="starter-band">
         <div class="wrap">
           <div class="sec-top">
@@ -144,6 +144,76 @@
           </div>
         </div>
       </section>
+
+      <!-- Landing Interactive 3D Syllabus Atlas -->
+      <section class="landing-atlas-band" id="landing-atlas">
+        <div class="wrap">
+          <div class="sec-top">
+            <div>
+              <h2>3D Syllabus Atlas</h2>
+              <p>Spin the 10-year frequency globe · Click any glowing topic to inspect &amp; mock</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+              <div class="seg-pills" role="tablist" aria-label="Filter 3D globe on landing">
+                <button type="button" role="tab" aria-selected="true" data-globe="all">All</button>
+                <button type="button" role="tab" aria-selected="false" data-globe="physics">Physics</button>
+                <button type="button" role="tab" aria-selected="false" data-globe="chemistry">Chemistry</button>
+                <button type="button" role="tab" aria-selected="false" data-globe="mathematics">Maths</button>
+              </div>
+              <a class="btn btn--sm" href="#atlas">Full 10-Yr Matrix →</a>
+            </div>
+          </div>
+
+          <div id="start-atlas-slot"></div>
+        </div>
+      </section>
+
+      <!-- Landing Feedback Engine Section -->
+      <section class="feedback-band">
+        <div class="wrap">
+          <div class="sec-top">
+            <div>
+              <h2>Feedback Engine · What to fix next</h2>
+              <p class="num">Priority = Recurrence × Miss Rate × Marks</p>
+            </div>
+            <a class="btn btn--sm" href="#odds">Full Odds Forecast →</a>
+          </div>
+
+          <div class="bento">
+            <article class="tilt-card span-7">
+              <div class="tile-head">
+                <h3>Live Weakness Queue</h3>
+                <span class="tile-tag">Updates on every answer</span>
+              </div>
+              <div class="fb-queue" id="landing-feedback-queue"></div>
+            </article>
+
+            <article class="tilt-card span-5">
+              <div>
+                <div class="tile-head" style="margin-bottom:14px">
+                  <h3>L1 → L5 Format Reach</h3>
+                  <span class="tile-tag num">Direct to Hardest</span>
+                </div>
+                <div class="ladder-rows" id="landing-ladder"></div>
+              </div>
+
+              <div class="sim-box">
+                <div class="sim-head">
+                  <span>Your Odds <strong class="num" id="landing-cutoff-pct" style="color:var(--ok)">68%</strong></span>
+                  <span class="tile-tag num">90% IIT Cutoff</span>
+                </div>
+                <div class="cutoff-mini-track">
+                  <div class="cutoff-mini-fill" id="landing-cutoff-fill" style="width:68%"></div>
+                  <div class="cutoff-mini-needle" style="left:90%" aria-hidden="true"></div>
+                </div>
+                <div style="margin-top:14px">
+                  <a class="btn btn--primary btn--sm" style="width:100%" href="#odds">Simulate Exam-Day Odds →</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- ==================== VIEW 2: DYNAMIC MOCKS ==================== -->
@@ -160,11 +230,14 @@
         <div class="mock-studio-grid">
           <div>
             <div class="toolbar-row">
-              <div class="seg-pills" role="tablist" aria-label="Filter topics">
-                <button type="button" role="tab" aria-selected="true" data-studio-subj="all">All</button>
-                <button type="button" role="tab" aria-selected="false" data-studio-subj="physics">Physics</button>
-                <button type="button" role="tab" aria-selected="false" data-studio-subj="chemistry">Chemistry</button>
-                <button type="button" role="tab" aria-selected="false" data-studio-subj="mathematics">Maths</button>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center">
+                <div class="seg-pills" role="tablist" aria-label="Filter topics">
+                  <button type="button" role="tab" aria-selected="true" data-studio-subj="all">All</button>
+                  <button type="button" role="tab" aria-selected="false" data-studio-subj="physics">Physics</button>
+                  <button type="button" role="tab" aria-selected="false" data-studio-subj="chemistry">Chemistry</button>
+                  <button type="button" role="tab" aria-selected="false" data-studio-subj="mathematics">Maths</button>
+                </div>
+                <button class="btn btn--sm btn--ghost-accent" type="button" id="studio-auto-weak">Auto-Pick Weakest (Feedback Engine)</button>
               </div>
               <span class="tile-tag num" id="studio-sel-count">3 selected</span>
             </div>
@@ -222,39 +295,41 @@
           </div>
         </div>
 
-        <div class="atlas-arena">
-          <div class="globe-box" id="globe-box">
-            <canvas class="globe-canvas" id="atlas-globe"></canvas>
-            <div class="globe-legend">
-              <span><i class="dot" style="background:var(--phys)"></i>Physics</span>
-              <span><i class="dot" style="background:var(--chem)"></i>Chemistry</span>
-              <span><i class="dot" style="background:var(--math)"></i>Maths</span>
-            </div>
-            <div class="globe-hint">Drag to spin · Click any node</div>
-          </div>
-
-          <aside class="atlas-inspector" aria-live="polite">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
-                <span class="subj-pill subj-pill--math" id="insp-subj">Mathematics</span>
-                <span class="prob-pill num" id="insp-prob">96% Probable</span>
+        <div id="atlas-full-slot">
+          <div class="atlas-arena" id="atlas-arena-node">
+            <div class="globe-box" id="globe-box">
+              <canvas class="globe-canvas" id="atlas-globe"></canvas>
+              <div class="globe-legend">
+                <span><i class="dot" style="background:var(--phys)"></i>Physics</span>
+                <span><i class="dot" style="background:var(--chem)"></i>Chemistry</span>
+                <span><i class="dot" style="background:var(--math)"></i>Maths</span>
               </div>
-              <h3 class="insp-title" id="insp-name">Limits, Continuity &amp; Diff.</h3>
+              <div class="globe-hint">Drag to spin · Click any node</div>
             </div>
 
-            <div class="insp-kpis">
-              <div class="kpi-tile"><strong class="num" id="insp-qs">49</strong><span>Past Qs</span></div>
-              <div class="kpi-tile"><strong class="num" id="insp-yrs">10/10</strong><span>Years</span></div>
-              <div class="kpi-tile"><strong class="num" id="insp-share">13.9%</strong><span>Share</span></div>
-            </div>
+            <aside class="atlas-inspector" aria-live="polite">
+              <div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
+                  <span class="subj-pill subj-pill--math" id="insp-subj">Mathematics</span>
+                  <span class="prob-pill num" id="insp-prob">96% Probable</span>
+                </div>
+                <h3 class="insp-title" id="insp-name">Limits, Continuity &amp; Diff.</h3>
+              </div>
 
-            <div>
-              <span class="tile-tag">2017–2026 hits</span>
-              <div class="pulse-bars" id="insp-bars"></div>
-            </div>
+              <div class="insp-kpis">
+                <div class="kpi-tile"><strong class="num" id="insp-qs">49</strong><span>Past Qs</span></div>
+                <div class="kpi-tile"><strong class="num" id="insp-yrs">10/10</strong><span>Years</span></div>
+                <div class="kpi-tile"><strong class="num" id="insp-share">13.9%</strong><span>Share</span></div>
+              </div>
 
-            <button class="btn btn--primary" type="button" id="insp-drill">Mock This Topic</button>
-          </aside>
+              <div>
+                <span class="tile-tag">2017–2026 hits</span>
+                <div class="pulse-bars" id="insp-bars"></div>
+              </div>
+
+              <button class="btn btn--primary" type="button" id="insp-drill">Mock This Topic</button>
+            </aside>
+          </div>
         </div>
 
         <div class="pattern-wrap">
@@ -275,11 +350,11 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW 4: SELECTION ODDS & PATTERNS ==================== -->
+    <!-- ==================== VIEW 4: SELECTION ODDS & FEEDBACK ENGINE ==================== -->
     <div id="view-odds" class="app-view page-band" hidden>
       <div class="wrap">
         <div class="sec-top">
-          <h1>Selection Odds</h1>
+          <h1>Selection Odds &amp; Feedback Engine</h1>
           <a class="btn btn--primary btn--sm" href="#mocks">Boost with Mock</a>
         </div>
 
@@ -327,6 +402,14 @@
               </div>
               <div class="pat-rows" id="odds-patterns"></div>
             </div>
+          </article>
+
+          <article class="tilt-card span-12">
+            <div class="tile-head">
+              <h3>Feedback Engine Diagnosis Queue</h3>
+              <span class="tile-tag num">Priority = Recurrence × Miss Rate × Marks at Stake</span>
+            </div>
+            <div class="fb-queue fb-queue--grid" id="odds-feedback-queue"></div>
           </article>
         </div>
       </div>
@@ -386,7 +469,7 @@
           <h1 id="res-title">Results</h1>
           <div style="display:flex; gap:10px; flex-wrap:wrap">
             <a class="btn" href="#start">Back to Start</a>
-            <button class="btn btn--primary" type="button" id="res-fix-btn">Mock Missed Pattern</button>
+            <button class="btn btn--primary" type="button" id="res-fix-btn">Fix #1 Weak Pattern</button>
           </div>
         </div>
 
@@ -428,7 +511,7 @@
             </div>
             <ul class="price-list">
               <li><span class="chk">✓</span><strong>Unlimited subject &amp; topic dynamic mocks</strong></li>
-              <li><span class="chk">✓</span>Full-length Main &amp; Advanced CBT papers</li>
+              <li><span class="chk">✓</span>Live Feedback Engine + weakness prescriptions</li>
               <li><span class="chk">✓</span>Live 90% IIT cutoff odds forecaster</li>
               <li><span class="chk">✓</span>Full 3D Atlas &amp; 10-year patterns CSV</li>
             </ul>
@@ -459,6 +542,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

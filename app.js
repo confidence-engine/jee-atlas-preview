@@ -1,24 +1,24 @@
-// JEE Atlas — Dark 3D Obsidian (3D Prism Hero, 3D Flip Deck, #/start Diagnostic, 3D Globe, Dynamic Mocks & 90% Cutoff Odds)
+// JEE Atlas — Dark 3D Obsidian (Landing 3D Atlas, Live Feedback Engine, Dynamic Mocks & 90% Cutoff Odds)
 
 const CHAPTERS = [
-  { id: 'limits', name: 'Limits, Continuity & Diff.', short: 'Limits & Diff.', subject: 'mathematics', qs: 49, yrs: '10/10', share: '13.9%', prob: 96, byYear: [5, 4, 5, 6, 5, 5, 5, 4, 6, 4] },
-  { id: 'coord', name: 'Coordinate Geometry', short: 'Coordinate', subject: 'mathematics', qs: 46, yrs: '10/10', share: '13.1%', prob: 95, byYear: [5, 5, 5, 4, 6, 4, 5, 4, 3, 5] },
-  { id: 'organic-o', name: 'Organic Compounds (O)', short: 'Organic (O)', subject: 'chemistry', qs: 45, yrs: '10/10', share: '12.8%', prob: 94, byYear: [4, 4, 4, 4, 4, 4, 4, 8, 4, 5] },
-  { id: 'optics', name: 'Optics', short: 'Optics', subject: 'physics', qs: 39, yrs: '10/10', share: '11.1%', prob: 93, byYear: [4, 3, 4, 4, 3, 4, 3, 6, 3, 5] },
-  { id: 'pblock', name: 'p-Block Elements', short: 'p-Block', subject: 'chemistry', qs: 39, yrs: '10/10', share: '11.1%', prob: 92, byYear: [5, 4, 5, 4, 4, 4, 4, 3, 3, 3] },
-  { id: 'rotation', name: 'Rotational Motion', short: 'Rotation', subject: 'physics', qs: 31, yrs: '10/10', share: '8.8%', prob: 92, byYear: [4, 3, 3, 3, 3, 4, 3, 2, 1, 5] },
-  { id: 'electro', name: 'Electrostatics', short: 'Electrostatics', subject: 'physics', qs: 35, yrs: '10/10', share: '9.9%', prob: 91, byYear: [3, 4, 3, 4, 3, 4, 2, 5, 4, 3] },
-  { id: 'integral', name: 'Integral Calculus', short: 'Integrals', subject: 'mathematics', qs: 35, yrs: '10/10', share: '9.9%', prob: 90, byYear: [4, 3, 4, 4, 3, 4, 4, 4, 2, 3] },
-  { id: 'prob', name: 'Statistics & Probability', short: 'Probability', subject: 'mathematics', qs: 33, yrs: '10/10', share: '9.4%', prob: 89, byYear: [3, 4, 3, 3, 4, 4, 3, 3, 3, 3] },
-  { id: 'bonding', name: 'Chemical Bonding', short: 'Bonding', subject: 'chemistry', qs: 26, yrs: '10/10', share: '7.4%', prob: 89, byYear: [2, 3, 3, 2, 3, 2, 1, 4, 3, 3] },
-  { id: 'thermo', name: 'Thermodynamics', short: 'Thermo', subject: 'physics', qs: 32, yrs: '10/10', share: '9.1%', prob: 88, byYear: [3, 3, 3, 4, 3, 3, 3, 2, 4, 4] },
-  { id: 'matrices', name: 'Matrices & Determinants', short: 'Matrices', subject: 'mathematics', qs: 29, yrs: '10/10', share: '8.2%', prob: 87, byYear: [3, 3, 3, 3, 3, 3, 3, 3, 2, 3] },
-  { id: 'fluids', name: 'Solids & Liquids', short: 'Fluids', subject: 'physics', qs: 30, yrs: '9/10', share: '8.5%', prob: 84, byYear: [4, 3, 3, 4, 4, 3, 4, 3, 0, 2] },
-  { id: 'trig', name: 'Trigonometry', short: 'Trig', subject: 'mathematics', qs: 32, yrs: '10/10', share: '9.1%', prob: 86, byYear: [3, 3, 4, 3, 3, 4, 3, 2, 3, 4] },
-  { id: 'atoms', name: 'Atoms & Nuclei', short: 'Atoms', subject: 'physics', qs: 26, yrs: '10/10', share: '7.4%', prob: 82, byYear: [3, 3, 2, 3, 3, 2, 3, 2, 3, 2] },
-  { id: 'emi', name: 'EMI & AC Circuits', short: 'EMI & AC', subject: 'physics', qs: 26, yrs: '10/10', share: '7.4%', prob: 83, byYear: [3, 2, 3, 3, 3, 2, 3, 2, 3, 2] },
-  { id: 'coord-chem', name: 'Coordination Compounds', short: 'Coord. Chem', subject: 'chemistry', qs: 25, yrs: '10/10', share: '7.1%', prob: 88, byYear: [2, 2, 3, 2, 3, 2, 2, 5, 2, 2] },
-  { id: 'electrochem', name: 'Redox & Electrochem', short: 'Electrochem', subject: 'chemistry', qs: 24, yrs: '10/10', share: '6.8%', prob: 85, byYear: [2, 3, 3, 3, 2, 3, 2, 2, 3, 1] },
+  { id: 'limits', name: 'Limits, Continuity & Diff.', short: 'Limits & Diff.', subject: 'mathematics', qs: 49, yrs: '10/10', share: '13.9%', prob: 96, marks: '~14.5m', priority: 94, issue: 'concept', byYear: [5, 4, 5, 6, 5, 5, 5, 4, 6, 4] },
+  { id: 'optics', name: 'Optics', short: 'Optics', subject: 'physics', qs: 39, yrs: '10/10', share: '11.1%', prob: 93, marks: '~12.0m', priority: 90, issue: 'concept', byYear: [4, 3, 4, 4, 3, 4, 3, 6, 3, 5] },
+  { id: 'coord', name: 'Coordinate Geometry', short: 'Coordinate', subject: 'mathematics', qs: 46, yrs: '10/10', share: '13.1%', prob: 95, marks: '~13.8m', priority: 87, issue: 'speed', byYear: [5, 5, 5, 4, 6, 4, 5, 4, 3, 5] },
+  { id: 'electro', name: 'Electrostatics', short: 'Electrostatics', subject: 'physics', qs: 35, yrs: '10/10', share: '9.9%', prob: 91, marks: '~10.5m', priority: 84, issue: 'confidence', byYear: [3, 4, 3, 4, 3, 4, 2, 5, 4, 3] },
+  { id: 'organic-o', name: 'Organic Compounds (O)', short: 'Organic (O)', subject: 'chemistry', qs: 45, yrs: '10/10', share: '12.8%', prob: 94, marks: '~12.8m', priority: 79, issue: 'confidence', byYear: [4, 4, 4, 4, 4, 4, 4, 8, 4, 5] },
+  { id: 'rotation', name: 'Rotational Motion', short: 'Rotation', subject: 'physics', qs: 31, yrs: '10/10', share: '8.8%', prob: 92, marks: '~9.6m', priority: 76, issue: 'concept', byYear: [4, 3, 3, 3, 3, 4, 3, 2, 1, 5] },
+  { id: 'pblock', name: 'p-Block Elements', short: 'p-Block', subject: 'chemistry', qs: 39, yrs: '10/10', share: '11.1%', prob: 92, marks: '~11.0m', priority: 71, issue: 'strong', byYear: [5, 4, 5, 4, 4, 4, 4, 3, 3, 3] },
+  { id: 'integral', name: 'Integral Calculus', short: 'Integrals', subject: 'mathematics', qs: 35, yrs: '10/10', share: '9.9%', prob: 90, marks: '~10.2m', priority: 68, issue: 'speed', byYear: [4, 3, 4, 4, 3, 4, 4, 4, 2, 3] },
+  { id: 'prob', name: 'Statistics & Probability', short: 'Probability', subject: 'mathematics', qs: 33, yrs: '10/10', share: '9.4%', prob: 89, marks: '~9.4m', priority: 62, issue: 'concept', byYear: [3, 4, 3, 3, 4, 4, 3, 3, 3, 3] },
+  { id: 'bonding', name: 'Chemical Bonding', short: 'Bonding', subject: 'chemistry', qs: 26, yrs: '10/10', share: '7.4%', prob: 89, marks: '~7.8m', priority: 59, issue: 'strong', byYear: [2, 3, 3, 2, 3, 2, 1, 4, 3, 3] },
+  { id: 'thermo', name: 'Thermodynamics', short: 'Thermo', subject: 'physics', qs: 32, yrs: '10/10', share: '9.1%', prob: 88, marks: '~9.1m', priority: 73, issue: 'concept', byYear: [3, 3, 3, 4, 3, 3, 3, 2, 4, 4] },
+  { id: 'matrices', name: 'Matrices & Determinants', short: 'Matrices', subject: 'mathematics', qs: 29, yrs: '10/10', share: '8.2%', prob: 87, marks: '~8.5m', priority: 66, issue: 'speed', byYear: [3, 3, 3, 3, 3, 3, 3, 3, 2, 3] },
+  { id: 'fluids', name: 'Solids & Liquids', short: 'Fluids', subject: 'physics', qs: 30, yrs: '9/10', share: '8.5%', prob: 84, marks: '~8.0m', priority: 64, issue: 'confidence', byYear: [4, 3, 3, 4, 4, 3, 4, 3, 0, 2] },
+  { id: 'trig', name: 'Trigonometry', short: 'Trig', subject: 'mathematics', qs: 32, yrs: '10/10', share: '9.1%', prob: 86, marks: '~8.8m', priority: 58, issue: 'speed', byYear: [3, 3, 4, 3, 3, 4, 3, 2, 3, 4] },
+  { id: 'atoms', name: 'Atoms & Nuclei', short: 'Atoms', subject: 'physics', qs: 26, yrs: '10/10', share: '7.4%', prob: 82, marks: '~7.2m', priority: 55, issue: 'strong', byYear: [3, 3, 2, 3, 3, 2, 3, 2, 3, 2] },
+  { id: 'emi', name: 'EMI & AC Circuits', short: 'EMI & AC', subject: 'physics', qs: 26, yrs: '10/10', share: '7.4%', prob: 83, marks: '~7.4m', priority: 61, issue: 'concept', byYear: [3, 2, 3, 3, 3, 2, 3, 2, 3, 2] },
+  { id: 'coord-chem', name: 'Coordination Compounds', short: 'Coord. Chem', subject: 'chemistry', qs: 25, yrs: '10/10', share: '7.1%', prob: 88, marks: '~7.5m', priority: 63, issue: 'confidence', byYear: [2, 2, 3, 2, 3, 2, 2, 5, 2, 2] },
+  { id: 'electrochem', name: 'Redox & Electrochem', short: 'Electrochem', subject: 'chemistry', qs: 24, yrs: '10/10', share: '6.8%', prob: 85, marks: '~6.9m', priority: 65, issue: 'speed', byYear: [2, 3, 3, 3, 2, 3, 2, 2, 3, 1] },
 ];
 
 const QUESTION_BANK = [
@@ -121,6 +121,13 @@ const SUBJ_COLOR = { physics: '#38bdf8', chemistry: '#fb7185', mathematics: '#34
 const SUBJ_CLASS = { physics: 'phys', chemistry: 'chem', mathematics: 'math' };
 const SUBJ_LABEL = { physics: 'Physics', chemistry: 'Chemistry', mathematics: 'Maths' };
 
+function diagnosisMeta(issue) {
+  if (issue === 'concept') return { label: 'Concept gap', cls: 'diag-concept', action: 'Redo worked steps & retry' };
+  if (issue === 'speed') return { label: 'Speed gap', cls: 'diag-speed', action: 'Timed 10-min speed blitz' };
+  if (issue === 'confidence') return { label: 'Confidence gap', cls: 'diag-confidence', action: 'Untimed 5-Q warm-up first' };
+  return { label: 'Strong', cls: 'diag-strong', action: 'Keep fresh in weekly mix' };
+}
+
 // Particle FX Engine
 const fxCanvas = document.getElementById('fx-canvas');
 const fxCtx = fxCanvas.getContext('2d');
@@ -179,15 +186,62 @@ function popHud(el) {
   setTimeout(() => el.classList.remove('is-pop'), 260);
 }
 
+function renderFeedbackQueues() {
+  const sorted = [...CHAPTERS].sort((a, b) => b.priority - a.priority);
+  const renderRows = (rows) => rows.map((c, idx) => {
+    const meta = diagnosisMeta(c.issue);
+    return `
+      <div class="fb-row ${idx === 0 ? 'is-top' : ''}">
+        <span class="fb-rank">#${idx + 1}</span>
+        <div>
+          <div class="fb-title-line">
+            <span>${c.short}</span>
+            <span class="diag-pill ${meta.cls}">${meta.label}</span>
+          </div>
+          <div class="fb-action">${meta.action} · <span class="fb-meta num">${c.marks}/paper · ${c.prob}% prob.</span></div>
+        </div>
+        <button class="btn btn--sm" type="button" data-fb-fix="${c.id}">Fix Now</button>
+      </div>`;
+  }).join('');
+
+  const landHost = document.getElementById('landing-feedback-queue');
+  const oddsHost = document.getElementById('odds-feedback-queue');
+  if (landHost) landHost.innerHTML = renderRows(sorted.slice(0, 4));
+  if (oddsHost) oddsHost.innerHTML = renderRows(sorted.slice(0, 6));
+
+  document.querySelectorAll('[data-fb-fix]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ch = CHAPTERS.find((x) => x.id === btn.dataset.fbFix);
+      if (!ch) return;
+      startDynamicMock({
+        title: `Fix ${ch.short} (${diagnosisMeta(ch.issue).label})`,
+        subject: ch.subject,
+        chapterIds: [ch.id],
+        count: 10,
+      });
+    });
+  });
+}
+
 function updateHud() {
   document.getElementById('streak-val').textContent = String(streak);
   document.getElementById('odds-val').textContent = `${baseOdds}%`;
+  const lcp = document.getElementById('landing-cutoff-pct');
+  const lcf = document.getElementById('landing-cutoff-fill');
+  if (lcp) lcp.textContent = `${baseOdds}%`;
+  if (lcf) lcf.style.width = `${baseOdds}%`;
+
+  renderLadderInto('landing-ladder');
+  renderFeedbackQueues();
   renderCutoffCurve();
   renderOddsPanels();
 }
 
-// Router
+// ==================== ROUTER & SEAMLESS 3D GLOBE REPARENTING ====================
 const VIEW_IDS = ['start', 'mocks', 'atlas', 'odds', 'exam', 'results', 'plans'];
+const atlasNode = document.getElementById('atlas-arena-node');
+const startAtlasSlot = document.getElementById('start-atlas-slot');
+const fullAtlasSlot = document.getElementById('atlas-full-slot');
 
 function routeTo(hash) {
   const clean = (hash || '#start').replace('#', '').split('?')[0] || 'start';
@@ -203,12 +257,23 @@ function routeTo(hash) {
     a.classList.toggle('is-active', a.dataset.nav === viewName);
   });
 
-  if (viewName === 'atlas') requestAnimationFrame(() => resizeGlobe());
-  if (viewName === 'odds') { renderCutoffCurve(); renderOddsPanels(); }
+  if (viewName === 'start' && atlasNode && startAtlasSlot) {
+    if (atlasNode.parentElement !== startAtlasSlot) startAtlasSlot.appendChild(atlasNode);
+    requestAnimationFrame(() => resizeGlobe());
+  } else if (viewName === 'atlas' && atlasNode && fullAtlasSlot) {
+    if (atlasNode.parentElement !== fullAtlasSlot) fullAtlasSlot.appendChild(atlasNode);
+    requestAnimationFrame(() => resizeGlobe());
+  }
+
+  if (viewName === 'odds') { renderCutoffCurve(); renderOddsPanels(); renderFeedbackQueues(); }
   if (viewName === 'mocks') renderStudioTopics();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => routeTo(location.hash));
+
+document.getElementById('hero-spin-btn').addEventListener('click', () => {
+  document.getElementById('landing-atlas')?.scrollIntoView({ behavior: 'smooth' });
+});
 
 // ==================== HERO 3D FLIP DECK + MOUSE 3D TILT ====================
 const card3d = document.getElementById('card-3d');
@@ -278,10 +343,15 @@ function answerDeck(pick, ev) {
   });
 
   const before = baseOdds;
+  const ch = CHAPTERS.find((c) => c.id === q.chapterId);
+  let feedbackText = '';
+
   if (ok) {
     streak += 1;
     baseOdds = clamp(baseOdds + 2, 40, 96);
     formatLevels[q.format] = clamp(Math.max(formatLevels[q.format], q.level), 1, 5);
+    if (ch) { ch.issue = 'strong'; ch.priority = Math.max(40, ch.priority - 10); }
+    feedbackText = `Strength verified · Odds ${before}% → ${baseOdds}%`;
     const r = ev?.currentTarget?.getBoundingClientRect?.() || deckStage.getBoundingClientRect();
     burstSparks(r.left + r.width / 2, r.top + r.height / 2, '#34d399');
     spawnScorePop(deckStage, '+4 · Odds ↑', true);
@@ -290,6 +360,8 @@ function answerDeck(pick, ev) {
   } else {
     streak = 0;
     baseOdds = clamp(baseOdds - 1, 40, 96);
+    if (ch) { ch.issue = 'concept'; ch.priority = Math.min(99, ch.priority + 12); }
+    feedbackText = `Concept gap flagged → ${ch?.short || 'Topic'} moved to #1`;
     spawnScorePop(deckStage, '-1', false);
     card3d.classList.add('is-shake');
     setTimeout(() => card3d.classList.remove('is-shake'), 380);
@@ -301,11 +373,11 @@ function answerDeck(pick, ev) {
   badge.className = `verdict-badge ${ok ? 'verdict-badge--ok' : 'verdict-badge--bad'}`;
   document.getElementById('back-prob').textContent = `${q.prob}% Probable`;
   document.getElementById('back-steps').innerHTML = `<strong>Shortcut</strong>${q.shortcut}`;
-  document.getElementById('back-bump').innerHTML = `<span>Selection Odds: <strong>${before}% → ${baseOdds}%</strong></span><span class="num">${streak} streak</span>`;
+  document.getElementById('back-bump').innerHTML = `<span><strong>${feedbackText}</strong></span><span class="num">${streak} streak</span>`;
 
   document.getElementById('next-q-btn').textContent = deckIdx < SPRINT_DECK.length - 1 ? 'Next' : 'Restart';
   document.getElementById('back-mock-btn').onclick = () => startDynamicMock({
-    title: `Topic Mock · ${CHAPTERS.find((c) => c.id === q.chapterId)?.short || q.tag}`,
+    title: `Topic Mock · ${ch?.short || q.tag}`,
     subject: q.subject,
     chapterIds: [q.chapterId],
     count: 10,
@@ -363,7 +435,8 @@ document.querySelectorAll('[data-starter-subj]').forEach((btn) => {
 let studioExam = 'adv';
 let studioSubj = 'all';
 let studioLen = 10;
-let studioSelected = new Set(['limits', 'optics', 'organic-o']);
+let studioSelected = new Set(['limits', 'optics', 'coord']);
+let studioTargeted = false;
 
 function renderStudioTopics() {
   const grid = document.getElementById('studio-topic-grid');
@@ -386,6 +459,7 @@ function renderStudioTopics() {
   grid.querySelectorAll('[data-studio-topic]').forEach((btn) => {
     wireTilt(btn);
     btn.addEventListener('click', () => {
+      studioTargeted = false;
       const id = btn.dataset.studioTopic;
       if (studioSelected.has(id) && studioSelected.size > 1) studioSelected.delete(id);
       else studioSelected.add(id);
@@ -397,7 +471,7 @@ function renderStudioTopics() {
   const avgProb = picked.length ? Math.round(picked.reduce((s, c) => s + c.prob, 0) / picked.length) : 92;
   const examName = studioExam === 'main' ? 'JEE Main' : 'JEE Advanced';
   document.getElementById('studio-sel-count').textContent = `${picked.length} selected`;
-  document.getElementById('bp-badge').textContent = `${avgProb}% HIGH-PROB CORE`;
+  document.getElementById('bp-badge').textContent = studioTargeted ? 'FEEDBACK ENGINE TARGETED' : `${avgProb}% HIGH-PROB CORE`;
   document.getElementById('bp-title').textContent = `${examName} · ${picked.length === 1 ? picked[0].short : `${picked.length} Topics`}`;
   document.getElementById('bp-match').textContent = `${avgProb}%`;
   document.getElementById('bp-gain').textContent = studioLen >= 54 ? '+6%' : studioLen >= 10 ? '+4%' : '+2%';
@@ -406,10 +480,20 @@ function renderStudioTopics() {
   chipHost.innerHTML = picked.map((c) => `<button type="button" class="ch-chip" data-bp-rm="${c.id}">${c.short} ×</button>`).join('');
   chipHost.querySelectorAll('[data-bp-rm]').forEach((b) => {
     b.addEventListener('click', () => {
+      studioTargeted = false;
       if (studioSelected.size > 1) { studioSelected.delete(b.dataset.bpRm); renderStudioTopics(); }
     });
   });
 }
+
+document.getElementById('studio-auto-weak').addEventListener('click', () => {
+  studioSubj = 'all';
+  document.querySelectorAll('[data-studio-subj]').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.studioSubj === 'all')));
+  const top3 = [...CHAPTERS].sort((a, b) => b.priority - a.priority).slice(0, 3);
+  studioSelected = new Set(top3.map((c) => c.id));
+  studioTargeted = true;
+  renderStudioTopics();
+});
 
 document.querySelectorAll('[data-studio-exam]').forEach((b) => {
   b.addEventListener('click', () => {
@@ -421,6 +505,7 @@ document.querySelectorAll('[data-studio-exam]').forEach((b) => {
 
 document.querySelectorAll('[data-studio-subj]').forEach((b) => {
   b.addEventListener('click', () => {
+    studioTargeted = false;
     studioSubj = b.dataset.studioSubj;
     document.querySelectorAll('[data-studio-subj]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     const matching = CHAPTERS.filter((c) => studioSubj === 'all' || c.subject === studioSubj);
@@ -638,7 +723,7 @@ function renderAtlasTable() {
 document.querySelectorAll('[data-globe]').forEach((btn) => {
   btn.addEventListener('click', () => {
     globeFilter = btn.dataset.globe;
-    document.querySelectorAll('[data-globe]').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    document.querySelectorAll('[data-globe]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.globe === globeFilter)));
     const first = globeFilter === 'all' ? NODES[0] : NODES.find((n) => n.subject === globeFilter);
     if (first) { selectedNode = first; renderInspector(first); }
     renderAtlasTable();
@@ -857,26 +942,36 @@ document.getElementById('exam-exit').addEventListener('click', () => { if (examT
 
 document.getElementById('exam-submit').addEventListener('click', () => {
   if (examTick) clearInterval(examTick);
-  let total = 0, right = 0, wrong = 0;
+  let total = 0, right = 0, wrong = 0, skipped = 0;
   let missedChapterId = null;
+  let weakChapterId = null;
   const patternHits = [];
 
   const rowsHtml = examAnswers.map((pick, i) => {
     const q = examQueue[i % examQueue.length];
-    if (pick === null) return `<div class="res-row"><strong>Q${i + 1} · ${q.tag} — Skipped</strong><span>${q.shortcut}</span></div>`;
+    const ch = CHAPTERS.find((c) => c.id === q.chapterId);
+    if (pick === null) {
+      skipped += 1;
+      if (!weakChapterId) weakChapterId = q.chapterId;
+      if (ch && ch.issue !== 'concept') { ch.issue = 'confidence'; ch.priority = Math.min(99, ch.priority + 5); }
+      return `<div class="res-row"><strong>Q${i + 1} · ${q.tag} — Skipped</strong><span>${q.shortcut}</span></div>`;
+    }
     if (pick === q.correct) {
       right += 1; total += 4;
       formatLevels[q.format] = clamp(Math.max(formatLevels[q.format], q.level), 1, 5);
       patternHits.push({ name: q.pattern, ok: true });
       const pat = PATTERNS.find((p) => p.chapterId === q.chapterId);
       if (pat) pat.status = 'cracked';
+      if (ch) { ch.issue = 'strong'; ch.priority = Math.max(40, ch.priority - 6); }
       return `<div class="res-row is-ok"><strong>Q${i + 1} · ${q.tag} (Level ${q.level}) — Correct (+4)</strong><span>${q.shortcut}</span></div>`;
     }
     wrong += 1; total -= 1;
     if (!missedChapterId) missedChapterId = q.chapterId;
+    weakChapterId = q.chapterId;
     patternHits.push({ name: q.pattern, ok: false });
     const pat = PATTERNS.find((p) => p.chapterId === q.chapterId);
     if (pat) pat.status = 'practise';
+    if (ch) { ch.issue = 'concept'; ch.priority = Math.min(99, ch.priority + 12); }
     return `<div class="res-row is-bad"><strong>Q${i + 1} · ${q.tag} (Level ${q.level}) — Wrong (-1)</strong><span>${q.shortcut}</span></div>`;
   }).join('');
 
@@ -894,6 +989,11 @@ document.getElementById('exam-submit').addEventListener('click', () => {
     <div class="kpi-tile"><strong class="num" style="color:var(--bad)">${wrong}</strong><span>Wrong</span></div>
     <div class="kpi-tile"><strong class="num" style="color:${delta >= 0 ? 'var(--ok)' : 'var(--bad)'}">${beforeOdds}% → ${baseOdds}% (${deltaTxt})</strong><span>Selection Odds</span></div>`;
 
+  const topWeak = [...CHAPTERS].sort((a, b) => b.priority - a.priority)[0];
+  const diagLabel = wrong > 0 ? 'Concept gap detected → Revise worked steps first'
+    : skipped >= 4 ? 'Confidence gap on skips → Try a 5-Q untimed warm-up'
+    : 'Strong pattern speed → Push next difficulty tier';
+
   const uniquePatterns = [];
   const seenP = new Set();
   patternHits.forEach((p) => { if (!seenP.has(p.name)) { seenP.add(p.name); uniquePatterns.push(p); } });
@@ -902,16 +1002,20 @@ document.getElementById('exam-submit').addEventListener('click', () => {
     .map((p) => `<div class="pat-row"><span class="pat-name">${p.name}</span><span class="pat-badge ${p.ok ? 'is-cracked' : 'is-practise'}">${p.ok ? 'Cracked' : 'Practise'}</span></div>`).join('');
 
   document.getElementById('res-insights').innerHTML = `
-    <div class="tilt-card"><div class="tile-head"><h3>Patterns Cracked vs Practise</h3></div><div class="pat-rows">${patternListHtml}</div></div>
+    <div class="tilt-card">
+      <div class="tile-head"><h3>Feedback Engine Diagnosis</h3><span class="diag-pill ${wrong > 0 ? 'diag-concept' : skipped >= 4 ? 'diag-confidence' : 'diag-strong'}">${wrong > 0 ? 'Concept gap' : skipped >= 4 ? 'Confidence gap' : 'Strong'}</span></div>
+      <div style="font-size:13.5px; color:var(--ink-2)">${diagLabel}. #1 Priority now: <strong style="color:var(--ink)">${topWeak.short}</strong> (${topWeak.marks}/paper).</div>
+      <div class="pat-rows">${patternListHtml}</div>
+    </div>
     <div class="tilt-card"><div class="tile-head"><h3>Format Reach (L1 → L5)</h3></div><div class="ladder-rows" id="res-ladder"></div></div>`;
   renderLadderInto('res-ladder');
 
   document.getElementById('res-list').innerHTML = rowsHtml;
 
-  const targetCh = CHAPTERS.find((c) => c.id === missedChapterId) || CHAPTERS[0];
+  const targetCh = CHAPTERS.find((c) => c.id === (missedChapterId || weakChapterId)) || topWeak;
   const fixBtn = document.getElementById('res-fix-btn');
-  fixBtn.textContent = missedChapterId ? `Mock ${targetCh.short}` : 'Mock Next Pattern';
-  fixBtn.onclick = () => startDynamicMock({ title: `Retry · ${targetCh.short}`, subject: targetCh.subject, chapterIds: [targetCh.id], count: 5 });
+  fixBtn.textContent = `Fix ${targetCh.short} (+4% Odds)`;
+  fixBtn.onclick = () => startDynamicMock({ title: `Fix ${targetCh.short}`, subject: targetCh.subject, chapterIds: [targetCh.id], count: 5 });
 
   location.hash = '#results';
   burstSparks(window.innerWidth / 2, 180, '#34d399');
