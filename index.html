@@ -3,700 +3,407 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JEE Atlas — High-Probability Dynamic Mocks &amp; Live Success Odds</title>
-  <meta name="description" content="Subject &amp; topic-wise dynamic JEE mock tests built from high-probability questions, with live selection probability tracking after every test.">
+  <title>JEE Atlas — Know what repeats. Cross the cutoff.</title>
+  <meta name="description" content="Subject and topic dynamic mocks from 10 years of JEE papers, with live selection probability after every test.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
-  <canvas id="fx-canvas" aria-hidden="true"></canvas>
-
-  <header class="hud-nav">
-    <div class="wrap hud-nav-inner">
-      <a class="brand" href="#landing">
-        <span class="brand-mark">JA</span>
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#workspace">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+          <circle cx="12" cy="12" r="2"/>
+        </svg>
         <span>JEE Atlas</span>
       </a>
 
-      <nav class="nav-pills" id="main-nav" aria-label="Main">
-        <a href="#landing" data-nav="landing">Home</a>
-        <a href="#mocks" data-nav="mocks">Dynamic Mocks</a>
-        <a href="#atlas" data-nav="atlas">Probability Radar</a>
-        <a href="#focus" data-nav="focus">Success Odds</a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#workspace">Workspace</a>
+        <a href="#patterns">10-year map</a>
+        <a href="#pass">All-Access</a>
       </nav>
 
-      <div class="hud-right">
-        <a class="hud-chip hud-chip--odds" id="hud-odds" href="#focus" title="Your live JEE selection probability">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
-          <span class="num" id="odds-val">68%</span>
-          <span class="hud-label">Odds</span>
-        </a>
-        <div class="hud-chip hud-chip--streak" id="hud-streak" title="Current answer streak">
-          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2.2c.4 3.4-2.1 5.4-3.6 7.1-1.3 1.5-2.1 3-2.1 5a5.2 5.2 0 1 0 10.4 0c0-3.5-2.1-6.5-4.7-12.1Z"/></svg>
-          <span class="num" id="streak-val">0</span>
-        </div>
-        <a class="btn btn--primary btn--sm" href="#plans">All-Access</a>
+      <div class="topbar-right">
+        <a class="nav-odds num" id="nav-odds" href="#workspace" data-jump-tab="odds">68% odds</a>
+        <button class="btn btn-ink btn-sm" type="button" id="top-start-mock">Start mock</button>
       </div>
     </div>
   </header>
 
-  <main class="view-shell">
-    <!-- ==================== VIEW 1: LANDING ==================== -->
-    <div id="view-landing" class="app-view">
-      <section class="hero">
-        <div class="hero-backdrop" aria-hidden="true">
-          <img src="./assets/hero-prism-3d.jpg" alt="" width="1600" height="900" fetchpriority="high">
-        </div>
+  <main id="landing-flow">
+    <!-- ==================== HERO SCENE ==================== -->
+    <section class="hero-scene">
+      <img
+        class="hero-art"
+        src="./assets/hero-morning-scene.jpg"
+        alt="Sunlit morning study desk with open graph paper notebook and brass compass overlooking distant campus towers"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      >
+      <div class="hero-wash" aria-hidden="true"></div>
 
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <div class="live-tag">
-              <span class="live-pulse"></span>
-              <span>HIGH-PROBABILITY JEE ENGINE · 10 YEARS DECODED</span>
-            </div>
-            <h1>Practise what JEE actually asks. Watch your selection odds climb.</h1>
-            <p class="hero-sub">Subject &amp; topic-wise dynamic mock tests built from high-probability questions—with live selection probability after every test.</p>
-            <div class="hero-cta-row">
-              <a class="btn btn--primary" href="#mocks">Build a Dynamic Mock →</a>
-              <a class="btn" href="#focus">Check My Success Odds</a>
-            </div>
-            <div class="hero-stats">
-              <div class="hero-stat"><strong class="num">94%</strong><span>High-Prob Coverage</span></div>
-              <div class="hero-stat"><strong class="num">∞</strong><span>Dynamic Topic Mocks</span></div>
-              <div class="hero-stat"><strong class="num">Live %</strong><span>Selection Odds</span></div>
-            </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Know what repeats. Cross the cutoff.</h1>
+          <p class="hero-lead">Subject and topic dynamic mocks from 10 years of JEE papers, with live selection probability after every test.</p>
+          <div class="hero-actions">
+            <button class="btn btn-ink" type="button" id="hero-build-btn">Build a dynamic mock</button>
+            <button class="btn btn-paper" type="button" id="hero-quick-btn">Try a live question</button>
           </div>
-
-          <div class="deck-stage" id="deck-stage">
-            <div class="deck-shadow-2"></div>
-            <div class="deck-shadow-1"></div>
-
-            <div class="card-3d-wrap" id="card-3d">
-              <div class="card-face card-face--front" id="card-front">
-                <div class="card-sheen"></div>
-                <div>
-                  <div class="card-top">
-                    <span class="subj-pill subj-pill--phys" id="q-subj">Physics · Rotational Motion</span>
-                    <span class="prob-pill num" id="q-prob">96% Probable · 10/10 yrs</span>
-                  </div>
-                  <div class="deck-progress deck-progress--bar" id="deck-prog" aria-label="Question progress"></div>
-                </div>
-                <p class="q-stem" id="q-stem"></p>
-                <div class="q-opts" id="q-opts"></div>
-                <div class="card-foot">
-                  <span class="num">+4 correct / -1 wrong · Live Odds test</span>
-                  <span>Keys <span class="kbd">1</span>–<span class="kbd">4</span></span>
-                </div>
-              </div>
-
-              <div class="card-face card-face--back" id="card-back">
-                <div class="card-sheen"></div>
-                <div class="verdict-row">
-                  <span class="verdict-badge verdict-badge--ok" id="verdict-badge">Correct · +4 marks</span>
-                  <span class="prob-pill num" id="back-prob">96% Probable</span>
-                </div>
-                <div class="tile-tag num" id="back-topic">Physics · Rotational Motion · Level 3</div>
-                <div class="shortcut-box" id="back-steps"></div>
-                <div class="focus-bump" id="back-bump"></div>
-                <div class="card-foot">
-                  <button class="btn btn--sm" type="button" id="back-mock-btn">Mock This Topic →</button>
-                  <button class="btn btn--primary btn--sm" type="button" id="next-q-btn">Next Question →</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3-Step Clarity Strip -->
-      <section class="section section--tight">
-        <div class="wrap">
-          <div class="sec-top">
-            <div>
-              <h2>How it works — in 3 simple steps</h2>
-              <p>Zero clutter. Everything you need to convert study hours into selection odds.</p>
-            </div>
-          </div>
-
-          <div class="steps-grid">
-            <article class="step-card">
-              <span class="step-num num">01</span>
-              <h3>Spot High-Probability Topics</h3>
-              <p>10 years of JEE Main &amp; Advanced papers ranked by repeat likelihood across every chapter.</p>
-            </article>
-            <article class="step-card">
-              <span class="step-num num">02</span>
-              <h3>Take Dynamic Topic Mocks</h3>
-              <p>Pick any subject &amp; topic—generate a fresh, timed CBT mock built on high-probability patterns.</p>
-            </article>
-            <article class="step-card">
-              <span class="step-num num">03</span>
-              <h3>Track Live Success Odds</h3>
-              <p>Every test updates your selection probability, percentile forecast, and next highest-ROI topic.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Interactive Home Workbench -->
-      <section class="section section--tight">
-        <div class="wrap">
-          <div class="bento">
-            <article class="tilt-card span-7" id="home-mock-builder">
-              <div class="tile-head">
-                <div>
-                  <h3>Quick Dynamic Mock Builder</h3>
-                  <span class="tile-tag">Subject &amp; Topic-Wise · High-Probability Engine</span>
-                </div>
-                <a class="tile-tag link-hi" href="#mocks">Full Studio →</a>
-              </div>
-
-              <div>
-                <div class="seg-pills" role="tablist" aria-label="Select subject for quick mock">
-                  <button type="button" role="tab" aria-selected="true" data-home-subj="all">All</button>
-                  <button type="button" role="tab" aria-selected="false" data-home-subj="physics">Physics</button>
-                  <button type="button" role="tab" aria-selected="false" data-home-subj="chemistry">Chemistry</button>
-                  <button type="button" role="tab" aria-selected="false" data-home-subj="mathematics">Maths</button>
-                </div>
-              </div>
-
-              <div>
-                <span class="tile-tag" style="display:block; margin-bottom:8px">Tap high-probability topics to target:</span>
-                <div class="chip-wrap chip-wrap--compact" id="home-topic-chips"></div>
-              </div>
-
-              <div class="builder-foot">
-                <div class="seg-pills" role="tablist" aria-label="Mock length">
-                  <button type="button" role="tab" aria-selected="true" data-home-len="5">5 Qs · Quick</button>
-                  <button type="button" role="tab" aria-selected="false" data-home-len="15">15 Qs · Topic</button>
-                  <button type="button" role="tab" aria-selected="false" data-home-len="54">54 Qs · Full</button>
-                </div>
-                <button class="btn btn--primary" type="button" id="home-launch-mock">Generate &amp; Start Topic Mock →</button>
-              </div>
-
-              <div class="meta-bar num" id="home-mock-meta">5 high-probability Qs · Limits, Continuity &amp; Diff. + Top Core · 95% avg exam probability</div>
-            </article>
-
-            <article class="tilt-card span-5" id="home-odds-sim">
-              <div class="tile-head">
-                <div>
-                  <h3>Success Probability Simulator</h3>
-                  <span class="tile-tag">Live Forecast</span>
-                </div>
-                <a class="tile-tag link-hi" href="#focus">Full Breakdown →</a>
-              </div>
-
-              <div class="gauge-wrap">
-                <svg class="gauge-svg" viewBox="0 0 220 124" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="gaugeGradHome" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#ff7a18"/>
-                      <stop offset="55%" stop-color="#38bdf8"/>
-                      <stop offset="100%" stop-color="#34d399"/>
-                    </linearGradient>
-                  </defs>
-                  <path class="gauge-track" d="M 24 108 A 86 86 0 0 1 196 108"/>
-                  <path class="gauge-fill" id="home-gauge-arc" stroke="url(#gaugeGradHome)" d="M 24 108 A 86 86 0 0 1 196 108"/>
-                </svg>
-                <div class="gauge-center">
-                  <strong class="num" id="home-gauge-pct">81%</strong>
-                  <span class="num" id="home-gauge-rank">98.7%ile · ~15k AIR</span>
-                </div>
-              </div>
-
-              <div class="sim-box">
-                <div class="sim-head">
-                  <span>Dynamic Mocks / Month</span>
-                  <strong class="num" id="home-sim-mocks">12 mocks / mo</strong>
-                </div>
-                <input class="sim-slider" id="home-sim-slider" type="range" min="2" max="20" value="12" aria-label="Dynamic Mocks per month">
-              </div>
-
-              <div class="insp-kpis insp-kpis--two">
-                <div class="kpi-tile"><strong class="num" id="home-sim-pctile">98.7%ile</strong><span>Projected Percentile</span></div>
-                <div class="kpi-tile"><strong class="num" id="home-sim-cov">76%</strong><span>High-Prob Coverage</span></div>
-              </div>
-
-              <div class="sim-foot">
-                <span class="tile-tag">Consistent topic mocks close blind spots automatically.</span>
-                <a class="link-hi" href="#plans">Unlock Unlimited Mocks →</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- One Complete Prep Cockpit -->
-      <section class="section section--tight cockpit-band">
-        <div class="wrap">
-          <div class="sec-top">
-            <div>
-              <h2>One focused system from first mock to exam morning</h2>
-              <p>Everything needed to target high-probability marks, test under real CBT pressure, and measure readiness—without juggling scattered books or test portals.</p>
-            </div>
-          </div>
-
-          <div class="cockpit-grid">
-            <article class="cockpit-card">
-              <span class="subj-pill subj-pill--phys">10-Year Intelligence</span>
-              <h3>High-Probability Bank (2017–26)</h3>
-              <p>Stop wasting hours on rare edge questions. Every topic and chapter is scored by actual 10-year repeat frequency.</p>
-            </article>
-            <article class="cockpit-card">
-              <span class="subj-pill subj-pill--math">Adaptive Engine</span>
-              <h3>Unlimited Dynamic Topic &amp; Full Mocks</h3>
-              <p>Generate endless fresh mocks for a single weak chapter or a full paper—every question weighted for maximum exam payoff.</p>
-            </article>
-            <article class="cockpit-card">
-              <span class="subj-pill subj-pill--chem">Readiness Meter</span>
-              <h3>Live Selection Probability &amp; Rank Forecast</h3>
-              <p>Know exactly where you stand before exam day. Watch your odds and percentile rise with every mock completed.</p>
-            </article>
-          </div>
-
-          <div class="cta-strip">
-            <div>
-              <strong>Start free with daily sprints &amp; starter mocks.</strong>
-              <span class="tile-tag">Unlock unlimited subject/topic dynamic mocks + live probability tracking with All-Access.</span>
-            </div>
-            <a class="btn btn--primary" href="#plans">See All-Access Pass →</a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ==================== VIEW 2: DYNAMIC MOCK STUDIO ==================== -->
-    <div id="view-mocks" class="app-view page-band" hidden>
-      <div class="wrap">
-        <div class="sec-top">
-          <div>
-            <h1>Dynamic Mock Studio</h1>
-            <p>Generate unlimited, fresh CBT mock tests on any subject and high-probability topic.</p>
-          </div>
-          <div class="seg-pills" role="tablist" aria-label="Target exam">
-            <button type="button" role="tab" aria-selected="true" data-studio-exam="adv">JEE Advanced</button>
-            <button type="button" role="tab" aria-selected="false" data-studio-exam="main">JEE Main</button>
-          </div>
-        </div>
-
-        <div class="mock-studio-grid">
-          <div class="studio-left">
-            <div class="studio-step">
-              <div class="step-label">
-                <span class="step-badge num">STEP 1</span>
-                <h3>Pick Subject &amp; Smart Preset</h3>
-              </div>
-              <div class="toolbar-row" style="margin-bottom:12px">
-                <div class="seg-pills" role="tablist" aria-label="Studio subject filter">
-                  <button type="button" role="tab" aria-selected="true" data-studio-subj="all">All Subjects</button>
-                  <button type="button" role="tab" aria-selected="false" data-studio-subj="physics">Physics</button>
-                  <button type="button" role="tab" aria-selected="false" data-studio-subj="chemistry">Chemistry</button>
-                  <button type="button" role="tab" aria-selected="false" data-studio-subj="mathematics">Maths</button>
-                </div>
-              </div>
-              <div class="preset-row">
-                <button class="preset-chip" type="button" aria-pressed="true" data-studio-preset="highprob">🔥 High-Probability Core (90%+)</button>
-                <button class="preset-chip" type="button" aria-pressed="false" data-studio-preset="weakest">🎯 My Weakest Probable Topics</button>
-                <button class="preset-chip" type="button" aria-pressed="false" data-studio-preset="blitz">⚡ 10-Min Formula Blitz</button>
-              </div>
-            </div>
-
-            <div class="studio-step">
-              <div class="step-label">
-                <span class="step-badge num">STEP 2</span>
-                <h3>Pick High-Probability Topics</h3>
-                <span class="tile-tag" id="studio-sel-count">4 selected</span>
-              </div>
-              <div class="topic-pick-grid" id="studio-topic-grid"></div>
-            </div>
-
-            <div class="studio-step">
-              <div class="step-label">
-                <span class="step-badge num">STEP 3</span>
-                <h3>Question Mix &amp; Length</h3>
-              </div>
-              <div class="step3-controls">
-                <div>
-                  <span class="tile-tag" style="display:block; margin-bottom:8px">Probability Filter</span>
-                  <div class="seg-pills" role="tablist" aria-label="Question filter">
-                    <button type="button" role="tab" aria-selected="true" data-studio-mode="highprob">High-Prob Only (85%+)</button>
-                    <button type="button" role="tab" aria-selected="false" data-studio-mode="adaptive">Adaptive Weak-Spot</button>
-                    <button type="button" role="tab" aria-selected="false" data-studio-mode="hard">Hard JEE Adv.</button>
-                  </div>
-                </div>
-                <div>
-                  <span class="tile-tag" style="display:block; margin-bottom:8px">Test Length</span>
-                  <div class="seg-pills" role="tablist" aria-label="Test length">
-                    <button type="button" role="tab" aria-selected="true" data-studio-len="10">10 Qs · 20m</button>
-                    <button type="button" role="tab" aria-selected="false" data-studio-len="25">25 Qs · 45m</button>
-                    <button type="button" role="tab" aria-selected="false" data-studio-len="54">54 Qs · 180m</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <aside class="blueprint-card" id="studio-blueprint">
-            <div>
-              <span class="prob-pill num" id="bp-badge">DYNAMIC MOCK #418 · 100% UNSEEN</span>
-              <h3 class="bp-title" id="bp-title">JEE Advanced · High-Prob Core</h3>
-              <p class="tile-tag" id="bp-topics">Limits &amp; Diff., Optics, Organic Oxygen, Rotational Motion</p>
-            </div>
-
-            <div class="insp-kpis">
-              <div class="kpi-tile"><strong class="num" id="bp-match">94%</strong><span>Prob. Match</span></div>
-              <div class="kpi-tile"><strong class="num" id="bp-count">10</strong><span>Questions</span></div>
-              <div class="kpi-tile"><strong class="num" style="color:var(--ok)" id="bp-gain">+4%</strong><span>Est. Odds Gain</span></div>
-            </div>
-
-            <div class="bp-breakdown" id="bp-breakdown"></div>
-
-            <div style="display:flex; flex-direction:column; gap:10px">
-              <button class="btn btn--primary" type="button" id="studio-launch-btn">Generate &amp; Start Dynamic Mock →</button>
-              <div class="bp-sub">
-                <span>Free: 2 topic mocks/wk · All-Access: Unlimited</span>
-                <a class="link-hi" href="#plans">Unlock →</a>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div class="sec-top" style="margin-top:46px">
-          <div>
-            <h2>Full-Length &amp; Mini CBT Mocks</h2>
-            <p>Instant readiness checks with real JEE marking, question palette, and post-test probability shift.</p>
-          </div>
-          <a class="btn btn--sm" href="#plans">Unlock All-Access</a>
-        </div>
-
-        <div class="mocks-grid">
-          <article class="mock-card is-free">
-            <div>
-              <span class="subj-pill subj-pill--math">Free Mini Mock</span>
-              <h3 style="margin:12px 0 4px; font-family:var(--font-display)">JEE Advanced Mini</h3>
-              <p class="tile-tag num">10 Qs · 25 min · High-Prob Core</p>
-            </div>
-            <button class="btn btn--primary" type="button" data-start-exam="JEE Advanced Mini Mock" data-exam-len="10">Start Mini Mock →</button>
-          </article>
-
-          <article class="mock-card is-free">
-            <div>
-              <span class="subj-pill subj-pill--phys">Free Mini Mock</span>
-              <h3 style="margin:12px 0 4px; font-family:var(--font-display)">JEE Main Mini</h3>
-              <p class="tile-tag num">15 Qs · 30 min · +4 / -1</p>
-            </div>
-            <button class="btn btn--primary" type="button" data-start-exam="JEE Main Mini Mock" data-exam-len="15">Start Mini Mock →</button>
-          </article>
-
-          <article class="mock-card">
-            <div>
-              <span class="subj-pill subj-pill--chem">All-Access Mock Pack</span>
-              <h3 style="margin:12px 0 4px; font-family:var(--font-display)">JEE Advanced Paper 1</h3>
-              <p class="tile-tag num">54 Qs · 180 min · Full Forecast</p>
-            </div>
-            <button class="btn" type="button" data-start-exam="JEE Advanced Paper 1" data-exam-len="12">Launch Demo Exam →</button>
-          </article>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== VIEW 3: 3D PROBABILITY RADAR ==================== -->
-    <div id="view-atlas" class="app-view page-band" hidden>
+    <!-- ==================== RISING INTERACTIVE STUDIO ==================== -->
+    <section class="studio-stage" id="workspace">
       <div class="wrap">
-        <div class="sec-top">
-          <div>
-            <h1>3D High-Probability Topic Radar</h1>
-            <p>10 years of JEE papers mapped in 3D. Larger glowing nodes repeat almost every year—click any topic to mock it.</p>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap">
-            <div class="seg-pills" role="tablist" aria-label="Filter 3D globe">
-              <button type="button" role="tab" aria-selected="true" data-globe="all">All</button>
-              <button type="button" role="tab" aria-selected="false" data-globe="physics">Physics</button>
-              <button type="button" role="tab" aria-selected="false" data-globe="chemistry">Chemistry</button>
-              <button type="button" role="tab" aria-selected="false" data-globe="mathematics">Maths</button>
+        <div class="studio-window">
+          <div class="studio-head">
+            <div class="studio-tabs" role="tablist" aria-label="Workspace modes">
+              <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="builder">Topic mock builder</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="odds">Selection probability</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quick">Quick question</button>
             </div>
-            <button class="btn btn--sm" type="button" id="export-csv">Export CSV</button>
-          </div>
-        </div>
 
-        <div class="atlas-arena">
-          <div class="globe-box" id="globe-box">
-            <canvas class="globe-canvas" id="atlas-globe"></canvas>
-            <div class="globe-legend">
-              <span><i class="dot" style="background:var(--phys)"></i>Physics</span>
-              <span><i class="dot" style="background:var(--chem)"></i>Chemistry</span>
-              <span><i class="dot" style="background:var(--math)"></i>Maths</span>
-            </div>
-            <div class="globe-hint">Drag to rotate · Click any glowing node</div>
-          </div>
-
-          <aside class="atlas-inspector" aria-live="polite">
-            <div>
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap">
-                <span class="subj-pill subj-pill--math" id="insp-subj">Mathematics</span>
-                <span class="prob-pill num" id="insp-prob">96% Exam Prob.</span>
+            <div class="cutoff-meter" title="Live JEE selection odds relative to the 90% IIT cutoff">
+              <div class="meter-labels">
+                <span>Your odds <strong class="num" id="meter-pct">68%</strong></span>
+                <span class="muted num">90% IIT cutoff</span>
               </div>
-              <h3 class="insp-title" id="insp-name">Limits, Continuity &amp; Diff.</h3>
-              <span class="tile-tag" id="insp-fmt">Dominant: Multiple-correct MCQ (17)</span>
+              <div class="meter-track">
+                <div class="meter-fill" id="meter-fill" style="width:68%"></div>
+                <div class="meter-needle" style="left:90%" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 1: TOPIC MOCK BUILDER (BUBBLE MAP + MOCK STRIP) -->
+          <div class="studio-body" id="tab-builder">
+            <div class="builder-grid">
+              <div class="bubble-pane">
+                <div class="pane-toolbar">
+                  <div class="seg-bar" role="tablist" aria-label="Filter topics by subject">
+                    <button type="button" role="tab" aria-selected="true" data-bsubj="all">All</button>
+                    <button type="button" role="tab" aria-selected="false" data-bsubj="physics">Physics</button>
+                    <button type="button" role="tab" aria-selected="false" data-bsubj="chemistry">Chemistry</button>
+                    <button type="button" role="tab" aria-selected="false" data-bsubj="mathematics">Maths</button>
+                  </div>
+                  <span class="pane-hint">Tap topics to include in your mock</span>
+                </div>
+
+                <div class="bubble-stage" id="bubble-stage">
+                  <canvas id="bubble-canvas"></canvas>
+                  <div class="bubble-tip num" id="bubble-tip" hidden></div>
+                  <div class="bubble-legend">
+                    <span><i class="dot dot-phys"></i>Physics</span>
+                    <span><i class="dot dot-chem"></i>Chemistry</span>
+                    <span><i class="dot dot-math"></i>Maths</span>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="mock-strip">
+                <div class="strip-top">
+                  <span class="strip-label">Dynamic mock</span>
+                  <div class="seg-bar seg-bar--sm" role="tablist" aria-label="Exam mode">
+                    <button type="button" role="tab" aria-selected="true" data-exam-type="adv">JEE Adv</button>
+                    <button type="button" role="tab" aria-selected="false" data-exam-type="main">JEE Main</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="strip-sub">Selected topics</span>
+                  <div class="tag-cloud" id="strip-selected"></div>
+                </div>
+
+                <div>
+                  <span class="strip-sub">Test length</span>
+                  <div class="seg-bar seg-bar--full" role="tablist" aria-label="Number of questions">
+                    <button type="button" role="tab" aria-selected="false" data-len="5">5 Qs</button>
+                    <button type="button" role="tab" aria-selected="true" data-len="10">10 Qs</button>
+                    <button type="button" role="tab" aria-selected="false" data-len="54">54 Qs</button>
+                  </div>
+                </div>
+
+                <div class="strip-figures">
+                  <div class="fig-cell">
+                    <strong class="num" id="strip-prob">94%</strong>
+                    <span>Repeat match</span>
+                  </div>
+                  <div class="fig-cell">
+                    <strong class="num text-ok" id="strip-gain">+4%</strong>
+                    <span>Est. odds lift</span>
+                  </div>
+                </div>
+
+                <div class="strip-cta">
+                  <button class="btn btn-accent btn-block" type="button" id="strip-launch">Start dynamic mock</button>
+                  <p class="strip-note num">2 topic mocks/wk free · Unlimited with <a href="#pass">All-Access</a></p>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- PANEL 2: SELECTION PROBABILITY & THE CUTOFF LINE -->
+          <div class="studio-body" id="tab-odds" hidden>
+            <div class="curve-top">
+              <div class="curve-figures">
+                <div class="cfig">
+                  <span class="cfig-lbl">Current odds</span>
+                  <strong class="num" id="curve-live-odds">68%</strong>
+                </div>
+                <div class="cfig">
+                  <span class="cfig-lbl">Exam-day forecast</span>
+                  <strong class="num" id="curve-proj-odds">92%</strong>
+                </div>
+                <div class="cfig">
+                  <span class="cfig-lbl">Projected percentile</span>
+                  <strong class="num" id="curve-proj-pctile">99.1%ile</strong>
+                </div>
+              </div>
+              <span class="cutoff-status num" id="curve-status">Crosses 90% IIT cutoff</span>
             </div>
 
-            <div class="insp-kpis">
-              <div class="kpi-tile"><strong class="num" id="insp-qs">49</strong><span>Past Qs</span></div>
-              <div class="kpi-tile"><strong class="num" id="insp-yrs">10/10</strong><span>Years</span></div>
-              <div class="kpi-tile"><strong class="num" id="insp-share">13.9%</strong><span>Paper Share</span></div>
+            <div class="curve-canvas-box">
+              <svg id="cutoff-svg" viewBox="0 0 760 280" role="img" aria-label="Selection probability trajectory against IIT and NIT cutoffs"></svg>
             </div>
 
-            <div>
-              <span class="tile-tag">2017–2026 annual repeat hits</span>
-              <div class="pulse-bars" id="insp-bars"></div>
-            </div>
+            <div class="curve-bottom">
+              <div class="pace-control">
+                <div class="pace-head">
+                  <label for="pace-slider">Dynamic mocks per week</label>
+                  <strong class="num" id="pace-val">4 mocks / wk</strong>
+                </div>
+                <input class="pace-slider" id="pace-slider" type="range" min="1" max="6" step="1" value="4">
+                <p class="pace-note" id="pace-note">4 dynamic mocks a week crosses the 90% IIT cutoff. Unlimited in <a href="#pass">All-Access</a>.</p>
+              </div>
 
-            <button class="btn btn--primary" type="button" id="insp-drill">Launch Dynamic Topic Mock →</button>
-          </aside>
+              <div class="subj-panel">
+                <div class="subj-bars" id="curve-subj-strip"></div>
+                <button class="btn btn-paper btn-sm" type="button" id="curve-weak-btn">Mock weakest topic</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: QUICK QUESTION -->
+          <div class="studio-body" id="tab-quick" hidden>
+            <div class="quick-wrap">
+              <div class="quick-meta">
+                <div class="quick-topic">
+                  <span class="dot dot-phys" id="qq-dot"></span>
+                  <strong id="qq-topic">Physics · Rotational Motion</strong>
+                </div>
+                <div class="quick-right num">
+                  <span id="qq-prob">92% repeat · 10/10 yrs</span>
+                  <span id="qq-count">1 of 5</span>
+                </div>
+              </div>
+
+              <p class="quick-stem" id="qq-stem"></p>
+              <div class="quick-opts" id="qq-opts"></div>
+
+              <div class="quick-feedback" id="qq-feedback" hidden>
+                <div class="qf-head">
+                  <strong id="qq-verdict">Correct, +4 marks</strong>
+                  <span class="num" id="qq-odds-msg">Selection odds 68% → 70%</span>
+                </div>
+                <p class="qf-shortcut" id="qq-shortcut"></p>
+                <div class="qf-actions">
+                  <button class="btn btn-paper btn-sm" type="button" id="qq-mock-topic">Mock this topic</button>
+                  <button class="btn btn-ink btn-sm" type="button" id="qq-next">Next question</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 10-YEAR DOT MATRIX ==================== -->
+    <section class="band" id="patterns">
+      <div class="wrap">
+        <div class="band-head">
+          <h2>Ten years of papers, in one view</h2>
+          <div class="band-controls">
+            <div class="seg-bar" role="tablist" aria-label="Filter matrix by subject">
+              <button type="button" role="tab" aria-selected="true" data-m-subj="all">All</button>
+              <button type="button" role="tab" aria-selected="false" data-m-subj="physics">Physics</button>
+              <button type="button" role="tab" aria-selected="false" data-m-subj="chemistry">Chemistry</button>
+              <button type="button" role="tab" aria-selected="false" data-m-subj="mathematics">Maths</button>
+            </div>
+            <button class="btn btn-paper btn-sm" type="button" id="export-csv">Export CSV</button>
+          </div>
         </div>
 
-        <div class="pattern-wrap">
-          <table class="pattern-table">
+        <div class="matrix-card">
+          <table class="dot-table">
             <thead>
               <tr>
-                <th scope="col">Topic / Chapter</th>
-                <th scope="col" class="num">Prob.</th>
-                <th scope="col" class="num">17</th><th scope="col" class="num">18</th><th scope="col" class="num">19</th><th scope="col" class="num">20</th><th scope="col" class="num">21</th>
-                <th scope="col" class="num">22</th><th scope="col" class="num">23</th><th scope="col" class="num">24</th><th scope="col" class="num">25</th><th scope="col" class="num">26</th>
-                <th scope="col" class="num">Total</th>
-                <th scope="col">Action</th>
+                <th scope="col">Chapter</th>
+                <th scope="col" class="num">Repeat</th>
+                <th scope="col" class="num">17</th>
+                <th scope="col" class="num">18</th>
+                <th scope="col" class="num">19</th>
+                <th scope="col" class="num">20</th>
+                <th scope="col" class="num">21</th>
+                <th scope="col" class="num">22</th>
+                <th scope="col" class="num">23</th>
+                <th scope="col" class="num">24</th>
+                <th scope="col" class="num">25</th>
+                <th scope="col" class="num">26</th>
+                <th scope="col" class="num">Qs</th>
+                <th scope="col" class="col-act">Mock</th>
               </tr>
             </thead>
-            <tbody id="atlas-pattern-tbody"></tbody>
+            <tbody id="dot-matrix"></tbody>
           </table>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ==================== VIEW 4: LIVE SUCCESS ODDS ==================== -->
-    <div id="view-focus" class="app-view page-band" hidden>
+    <!-- ==================== SECTION 3: ALL-ACCESS ==================== -->
+    <section class="band band-pass" id="pass">
       <div class="wrap">
-        <div class="sec-top">
-          <div>
-            <h1>Live JEE Success Probability</h1>
-            <p>Updates automatically after every question and dynamic mock—pinpointing your exact next highest-ROI topic.</p>
+        <div class="pass-layout">
+          <div class="pass-copy">
+            <h2>One workspace until exam morning</h2>
+            <p>Unlimited subject and topic dynamic mocks, 10-year repeat radar, and live selection odds in one place until JEE 2027.</p>
+            <div class="seg-bar" role="tablist" aria-label="Billing interval">
+              <button type="button" role="tab" aria-selected="true" data-bill="season">Until exam</button>
+              <button type="button" role="tab" aria-selected="false" data-bill="monthly">Monthly</button>
+            </div>
           </div>
-          <a class="btn btn--primary btn--sm" href="#mocks">Boost Odds with a Mock →</a>
-        </div>
 
-        <div class="bento">
-          <article class="tilt-card span-7" id="focus-gauge">
-            <div class="tile-head">
+          <div class="pass-cards">
+            <article class="plan-card">
               <div>
-                <h3>Live Selection Probability</h3>
-                <span class="tile-tag">Recalculates after every dynamic mock</span>
+                <div class="plan-name">Starter</div>
+                <div class="plan-price num">₹0</div>
+                <div class="plan-sub">Always free</div>
               </div>
-              <span class="prob-pill num" id="focus-odds-badge">Live · 68% Odds</span>
-            </div>
+              <ul class="plan-list">
+                <li>Daily high-probability questions</li>
+                <li>2 dynamic topic mocks per week</li>
+                <li>Snapshot selection odds</li>
+              </ul>
+              <a class="btn btn-paper btn-block" href="#workspace">Continue free</a>
+            </article>
 
-            <div class="focus-gauge-grid">
-              <div class="gauge-wrap">
-                <svg class="gauge-svg" viewBox="0 0 220 124" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="gaugeGradFocus" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#ff7a18"/>
-                      <stop offset="55%" stop-color="#38bdf8"/>
-                      <stop offset="100%" stop-color="#34d399"/>
-                    </linearGradient>
-                  </defs>
-                  <path class="gauge-track" d="M 24 108 A 86 86 0 0 1 196 108"/>
-                  <path class="gauge-fill" id="focus-gauge-arc" stroke="url(#gaugeGradFocus)" d="M 24 108 A 86 86 0 0 1 196 108"/>
-                </svg>
-                <div class="gauge-center">
-                  <strong class="num" id="focus-odds-pct">68%</strong>
-                  <span class="num" id="focus-pctile">96.4%ile · ~38k AIR</span>
-                </div>
+            <article class="plan-card plan-card--all">
+              <div>
+                <div class="plan-name">All-Access</div>
+                <div class="plan-price num" id="p-all-val">₹999</div>
+                <div class="plan-sub" id="p-all-sub">One payment until JEE 2027</div>
               </div>
-
-              <div class="subj-readiness" id="focus-subj-bars"></div>
-            </div>
-
-            <div class="sim-box">
-              <div class="sim-head">
-                <span>Simulate Pace: Dynamic Mocks / Month</span>
-                <strong class="num" id="focus-sim-mocks">12 mocks / mo → <span id="focus-sim-proj">82% Odds</span></strong>
-              </div>
-              <input class="sim-slider" id="focus-sim-slider" type="range" min="2" max="20" value="12" aria-label="Simulate dynamic mocks per month">
-              <div class="sim-foot" style="margin-top:8px">
-                <span class="tile-tag" id="focus-sim-cue">12 dynamic mocks/mo puts you in All-Access unlimited territory.</span>
-                <span class="num tile-tag" id="focus-rank">Target: Top 15k AIR</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="tilt-card span-5">
-            <div class="tile-head">
-              <h3>Format Readiness (L1–L5)</h3>
-              <span class="tile-tag">60% = exam-ready</span>
-            </div>
-            <div class="rings-grid" id="focus-rings"></div>
-            <div class="shortcut-box">
-              <strong>Highest-ROI Next Step</strong>
-              <span id="focus-next-text">Take a 10-question dynamic mock on Limits &amp; Diff. (96% exam probability) to gain ~+4% odds.</span>
-              <div style="margin-top:12px">
-                <button class="btn btn--primary btn--sm" type="button" id="focus-next-mock">Launch Recommended Topic Mock →</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="tilt-card span-12">
-            <div class="tile-head">
-              <h3>Highest-Probability Topics to Fix Next</h3>
-              <span class="tile-tag">Sorted by Exam Probability × Marks at Stake</span>
-            </div>
-            <div class="focus-bars focus-bars--grid" id="focus-full-list"></div>
-          </article>
+              <ul class="plan-list">
+                <li>Unlimited subject &amp; topic dynamic mocks</li>
+                <li>Full-length Main &amp; Advanced CBT papers</li>
+                <li>Live selection odds &amp; cutoff forecaster</li>
+                <li>Full 10-year question bank &amp; CSV</li>
+              </ul>
+              <button class="btn btn-accent btn-block" type="button" id="pass-start-btn">Start unlimited mock</button>
+            </article>
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- ==================== VIEW 5: FULL-SCREEN EXAM ==================== -->
-    <div id="view-exam" class="app-view exam-shell" hidden>
-      <div class="exam-topbar">
-        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap">
-          <strong id="exam-title" style="font-family:var(--font-display)">Dynamic Topic Mock</strong>
-          <span class="tile-tag num" id="exam-q-pos">Q1 of 10</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:12px">
-          <span class="exam-timer" id="exam-timer">19:58</span>
-          <button class="btn btn--primary btn--sm" type="button" id="exam-submit">Submit Test</button>
-        </div>
-      </div>
-
-      <div class="exam-body">
-        <div class="exam-main-card">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px">
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap">
-                <span class="subj-pill subj-pill--phys" id="exam-subj">Physics</span>
-                <span class="prob-pill num" id="exam-prob">96% Probable · 10/10 yrs</span>
-              </div>
-              <span class="tile-tag num" id="exam-marking">+4 / -1</span>
-            </div>
-            <p class="q-stem" id="exam-stem"></p>
-            <div class="q-opts" id="exam-opts" style="margin-top:20px"></div>
-          </div>
-
-          <div class="exam-foot-actions">
-            <div style="display:flex; gap:10px">
-              <button class="btn btn--sm" type="button" id="exam-clear">Clear</button>
-              <button class="btn btn--sm" type="button" id="exam-flag">Mark for Review</button>
-            </div>
-            <button class="btn btn--primary btn--sm" type="button" id="exam-next">Save &amp; Next →</button>
-          </div>
-        </div>
-
-        <aside class="exam-palette-card">
-          <div>
-            <h3 style="margin:0 0 12px; font-family:var(--font-display); font-size:16px">Question Palette</h3>
-            <div class="cbt-palette-grid" id="exam-palette"></div>
-          </div>
-          <div class="tile-tag">
-            <div>Green = Answered · Amber = Review</div>
-            <div style="margin-top:4px">Updates your live Selection Odds on submit.</div>
-          </div>
-        </aside>
-      </div>
-    </div>
-
-    <!-- ==================== VIEW 6: RESULTS ==================== -->
-    <div id="view-results" class="app-view page-band" hidden>
-      <div class="wrap">
-        <div class="sec-top">
-          <div>
-            <h1 id="res-title">Test Results</h1>
-            <p>Instant scoring, shortcut review, and live Success Probability update.</p>
-          </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap">
-            <a class="btn" href="#mocks">Build Another Dynamic Mock</a>
-            <button class="btn btn--primary" type="button" id="res-fix-btn">Mock My Missed Topic →</button>
-          </div>
-        </div>
-
-        <div class="results-hero" id="res-kpis"></div>
-        <div class="res-list" id="res-list"></div>
-      </div>
-    </div>
-
-    <!-- ==================== VIEW 7: ALL-ACCESS PASS ==================== -->
-    <div id="view-plans" class="app-view page-band" hidden>
-      <div class="wrap">
-        <div class="sec-top">
-          <div>
-            <h1>Everything to crack JEE. One focused pass.</h1>
-            <p>Unlimited subject &amp; topic dynamic mocks, 10-year probability radar, and live selection probability tracking.</p>
-          </div>
-          <div class="seg-pills" role="tablist" aria-label="Billing period">
-            <button type="button" role="tab" aria-selected="true" data-bill="season">Until JEE 2027</button>
-            <button type="button" role="tab" aria-selected="false" data-bill="monthly">Monthly</button>
-          </div>
-        </div>
-
-        <div class="pricing-grid pricing-grid--two">
-          <div class="price-card">
-            <div>
-              <div class="price-name"><span>Starter</span></div>
-              <div class="price-amt num" style="margin-top:14px">₹0<small>Always free · No card needed</small></div>
-            </div>
-            <ul class="price-list">
-              <li><span class="chk">✓</span>Daily high-probability question sprints</li>
-              <li><span class="chk">✓</span>2 dynamic topic mocks per week</li>
-              <li><span class="chk">✓</span>2 free mini CBT mocks</li>
-              <li><span class="chk">✓</span>Snapshot selection odds &amp; top 3 weak topics</li>
-            </ul>
-            <a class="btn" href="#mocks">Start Free</a>
-          </div>
-
-          <div class="price-card is-pro">
-            <div>
-              <div class="price-name"><span>JEE Atlas All-Access</span><span class="pro-pill">Complete Prep Pass</span></div>
-              <div class="price-amt num" style="margin-top:14px"><span id="p-all-val">₹999</span><small id="p-all-sub">One payment until JEE 2027 · Zero auto-renewal</small></div>
-            </div>
-            <ul class="price-list">
-              <li><span class="chk">✓</span><strong>Unlimited Subject &amp; Topic Dynamic Mocks</strong> (high-probability engine)</li>
-              <li><span class="chk">✓</span><strong>Unlimited Full-Length JEE Main &amp; Advanced CBT Mocks</strong></li>
-              <li><span class="chk">✓</span><strong>Live Selection Probability, Percentile &amp; Rank Forecaster</strong></li>
-              <li><span class="chk">✓</span><strong>Full 3D Probability Radar + 10-Year Pattern Matrix &amp; CSV</strong></li>
-              <li><span class="chk">✓</span><strong>Auto-adapting Weak-Topic Queue</strong> updated after every mock</li>
-            </ul>
-            <a class="btn btn--primary" href="#mocks">Unlock Unlimited Dynamic Mocks →</a>
-          </div>
-        </div>
-
-        <div class="reassure-strip">
-          One payment until JEE 2027 · Zero auto-renewal · Built to replace scattered test series, static PYQ books, and guesswork.
-        </div>
-      </div>
-    </div>
+    </section>
   </main>
 
-  <nav class="mobile-dock" id="mobile-dock" aria-label="Mobile Navigation">
-    <a href="#landing" data-nav="landing">Home</a>
-    <a href="#mocks" data-nav="mocks">Mocks</a>
-    <a href="#atlas" data-nav="atlas">Radar</a>
-    <a href="#focus" data-nav="focus">Odds</a>
-  </nav>
+  <!-- ==================== FULL-SCREEN CBT EXAM ==================== -->
+  <section class="exam-view" id="view-exam" hidden>
+    <div class="exam-bar">
+      <div class="exam-bar-left">
+        <strong id="exam-title">Dynamic mock</strong>
+        <span class="muted num" id="exam-q-pos">Q1 of 10</span>
+      </div>
+      <div class="exam-bar-right">
+        <span class="exam-timer num" id="exam-timer">20:00</span>
+        <button class="btn btn-paper btn-sm" type="button" id="exam-exit">Exit</button>
+        <button class="btn btn-ink btn-sm" type="button" id="exam-submit">Submit test</button>
+      </div>
+    </div>
 
-  <footer class="foot">
+    <div class="wrap exam-grid">
+      <div class="exam-sheet">
+        <div class="exam-qmeta">
+          <div class="quick-topic">
+            <span class="dot dot-phys" id="exam-dot"></span>
+            <strong id="exam-subj">Physics · Optics</strong>
+          </div>
+          <span class="muted num" id="exam-prob">93% repeat · +4 / -1</span>
+        </div>
+
+        <p class="quick-stem" id="exam-stem"></p>
+        <div class="quick-opts" id="exam-opts"></div>
+
+        <div class="exam-sheet-foot">
+          <div class="exam-foot-left">
+            <button class="btn btn-paper btn-sm" type="button" id="exam-clear">Clear</button>
+            <button class="btn btn-paper btn-sm" type="button" id="exam-flag">Mark for review</button>
+          </div>
+          <button class="btn btn-ink btn-sm" type="button" id="exam-next">Save and next</button>
+        </div>
+      </div>
+
+      <aside class="exam-side">
+        <div>
+          <h3 class="side-title">Question palette</h3>
+          <div class="palette-grid" id="exam-palette"></div>
+        </div>
+        <p class="muted" style="font-size:13px; margin:0">Submitting recalculates your live selection odds against the 90% IIT cutoff.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== TEST RESULTS ==================== -->
+  <section class="results-view" id="view-results" hidden>
+    <div class="wrap">
+      <div class="band-head">
+        <div>
+          <h2 id="res-title">Mock results</h2>
+          <p class="muted" style="margin:6px 0 0">Updated selection odds and shortcut review.</p>
+        </div>
+        <div class="band-controls">
+          <button class="btn btn-paper" type="button" id="res-back-btn">Back to workspace</button>
+          <button class="btn btn-accent" type="button" id="res-fix-btn">Mock missed topic</button>
+        </div>
+      </div>
+
+      <div class="res-summary">
+        <div class="res-kpis" id="res-kpis"></div>
+        <div class="res-cutoff-box">
+          <div class="meter-labels">
+            <span>Selection odds shift <strong class="num" id="res-odds-shift">68% → 72%</strong></span>
+            <span class="muted num">90% IIT cutoff</span>
+          </div>
+          <div class="meter-track meter-track--lg">
+            <div class="meter-fill" id="res-meter-fill" style="width:72%"></div>
+            <div class="meter-needle" style="left:90%" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-list" id="res-list"></div>
+    </div>
+  </section>
+
+  <footer class="foot" id="foot">
     <div class="wrap foot-inner">
-      <span>JEE Atlas · High-Probability Dynamic Mocks &amp; Selection Odds</span>
+      <span>JEE Atlas</span>
       <div class="foot-links">
-        <a href="#landing">Home</a>
-        <a href="#mocks">Dynamic Mocks</a>
-        <a href="#atlas">Probability Radar</a>
-        <a href="#focus">Success Odds</a>
-        <a href="#plans">All-Access</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#patterns">10-year map</a>
+        <a href="#pass">All-Access</a>
       </div>
     </div>
   </footer>
 
-  <script src="./app.js?v=2"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
