@@ -359,6 +359,183 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 1px 2px rgba(31, 27, 22, 0.08);
 }
 
+/* ==================== PANEL 0: STARTER DIAGNOSTIC (SOUL OF #/start) ==================== */
+.starter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.starter-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.starter-sub {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.starter-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.starter-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), transform 120ms var(--ease), border-color 140ms var(--ease);
+}
+
+.starter-card:hover { background: var(--surface-2); }
+.starter-card:active { transform: scale(0.99); }
+.starter-card--phys { border-top-color: var(--phys); }
+.starter-card--chem { border-top-color: var(--chem); }
+.starter-card--math { border-top-color: var(--math); }
+
+.starter-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.starter-subj {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.starter-arrow {
+  color: var(--ink-2);
+  transition: transform 140ms var(--ease), color 140ms var(--ease);
+}
+
+.starter-card:hover .starter-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.starter-cta-label {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.starter-dur {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.starter-lower {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.diag-panel {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diag-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diag-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.diag-head span { font-size: 12px; }
+
+.ladder-rows, .pat-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ladder-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 54px;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.ladder-segs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lseg {
+  height: 7px;
+  border-radius: 3px;
+  background: var(--surface-2);
+}
+
+.lseg.is-on { background: var(--ok); }
+
+.pat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.pat-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.pat-name { font-weight: 500; color: var(--ink); }
+.pat-meta { font-size: 12px; color: var(--muted); }
+.pat-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+.pat-badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.pat-badge.is-cracked { background: var(--ok-soft); color: var(--ok); }
+.pat-badge.is-practise { background: var(--accent-soft); color: var(--accent); }
+
 /* ==================== PANEL 1: BUBBLE BUILDER ==================== */
 .builder-grid {
   display: grid;
@@ -949,6 +1126,13 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 16px;
+  margin-bottom: 16px;
+}
+
+.res-insights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   margin-bottom: 20px;
 }
 
@@ -1004,7 +1188,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 960px) {
-  .builder-grid, .curve-bottom, .pass-layout, .exam-grid, .res-summary {
+  .builder-grid, .curve-bottom, .pass-layout, .exam-grid, .res-summary, .starter-cards, .starter-lower, .res-insights {
     grid-template-columns: minmax(0, 1fr);
   }
   .topnav { display: none; }

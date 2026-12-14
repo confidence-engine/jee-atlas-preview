@@ -1,4 +1,4 @@
-// JEE Atlas — Warm Daylight Studio Interactive Prototype
+// JEE Atlas — Warm Daylight Studio (Starter Diagnostic, Dynamic Mocks, Cutoff Curve & 10-Yr Radar)
 
 const CHAPTERS = [
   { id: 'limits', name: 'Limits, Continuity & Diff.', short: 'Limits & Diff.', subject: 'mathematics', qs: 49, yrs: 10, share: '13.9%', prob: 96, byYear: [5, 4, 5, 6, 5, 5, 5, 4, 6, 4], priority: 92 },
@@ -17,78 +17,104 @@ const CHAPTERS = [
 
 const QUESTION_BANK = [
   {
-    id: 'q-rot-1', chapterId: 'rotation', subject: 'physics', topic: 'Physics · Rotational Motion', prob: 92, yrs: 10,
+    id: 'q-rot-1', chapterId: 'rotation', subject: 'physics', topic: 'Physics · Rotational Motion',
+    pattern: 'Rolling without slipping', format: 'Single MCQ', level: 2, prob: 92, yrs: 10,
     stem: 'A solid sphere rolls without slipping down a 30° incline (g = 9.8 m/s²). What is the acceleration of its centre of mass?',
     opts: ['3.50 m/s²', '4.90 m/s²', '2.45 m/s²', '6.86 m/s²'], correct: 0,
     shortcut: 'a = g sin θ / (1 + k) with k = 2/5 for a solid sphere, so a = 4.9 / 1.4 = 3.50 m/s².',
   },
   {
-    id: 'q-lim-1', chapterId: 'limits', subject: 'mathematics', topic: 'Maths · Limits & Continuity', prob: 96, yrs: 10,
+    id: 'q-lim-1', chapterId: 'limits', subject: 'mathematics', topic: 'Maths · Limits & Continuity',
+    pattern: 'Small-angle trigonometric limits', format: 'Numerical', level: 1, prob: 96, yrs: 10,
     stem: 'Evaluate lim (x → 0) of (1 − cos 4x) / x².',
     opts: ['4', '8', '2', '16'], correct: 1,
     shortcut: '1 − cos(ax) ≈ a²x² / 2 near 0. With a = 4, limit = 16 / 2 = 8.',
   },
   {
-    id: 'q-opt-1', chapterId: 'optics', subject: 'physics', topic: 'Physics · Optics', prob: 93, yrs: 10,
+    id: 'q-opt-1', chapterId: 'optics', subject: 'physics', topic: 'Physics · Optics',
+    pattern: 'Lens immersion & refraction', format: 'One or more', level: 3, prob: 93, yrs: 10,
     stem: 'A thin convex lens (f = 20 cm, μ = 1.5) is immersed in a liquid of refractive index 1.5. Its new focal length becomes:',
     opts: ['20 cm', '40 cm', 'Zero', 'Infinity'], correct: 3,
     shortcut: '1/f ∝ (μ_lens / μ_liq − 1). When both equal 1.5, 1/f = 0 so f = infinity.',
   },
   {
-    id: 'q-org-1', chapterId: 'organic-o', subject: 'chemistry', topic: 'Chemistry · Organic Compounds (O)', prob: 94, yrs: 10,
+    id: 'q-org-1', chapterId: 'organic-o', subject: 'chemistry', topic: 'Chemistry · Organic Compounds (O)',
+    pattern: 'Iodoform & Tollens tests', format: 'Single MCQ', level: 2, prob: 94, yrs: 10,
     stem: 'Which carbonyl compound gives a yellow precipitate with I₂/NaOH and also reduces Tollens’ reagent?',
     opts: ['Propanone', 'Benzaldehyde', 'Ethanal', 'Pentan-3-one'], correct: 2,
     shortcut: 'Iodoform needs CH₃−CO− and Tollens needs −CHO. Only ethanal (CH₃CHO) has both.',
   },
   {
-    id: 'q-mat-1', chapterId: 'matrices', subject: 'mathematics', topic: 'Maths · Matrices & Determinants', prob: 87, yrs: 10,
+    id: 'q-mat-1', chapterId: 'matrices', subject: 'mathematics', topic: 'Maths · Matrices & Determinants',
+    pattern: 'Adjoint determinant identities', format: 'One or more', level: 3, prob: 87, yrs: 10,
     stem: 'If A is a 3×3 matrix with det(A) = 4, what is the value of det(adj(A))?',
     opts: ['16', '4', '64', '12'], correct: 0,
     shortcut: 'det(adj A) = (det A)^(n − 1) = 4² = 16.',
   },
   {
-    id: 'q-el-1', chapterId: 'electro', subject: 'physics', topic: 'Physics · Electrostatics', prob: 91, yrs: 10,
+    id: 'q-el-1', chapterId: 'electro', subject: 'physics', topic: 'Physics · Electrostatics',
+    pattern: 'Dipole torque & Gauss flux', format: 'One or more', level: 3, prob: 91, yrs: 10,
     stem: 'Work required to rotate an electric dipole p from stable equilibrium (0°) to unstable equilibrium (180°) in uniform field E:',
     opts: ['pE', '2pE', 'Zero', '-pE'], correct: 1,
     shortcut: 'W = U_f − U_i = (−pE cos 180°) − (−pE cos 0°) = 2pE.',
   },
   {
-    id: 'q-bnd-1', chapterId: 'bonding', subject: 'chemistry', topic: 'Chemistry · Chemical Bonding', prob: 89, yrs: 10,
+    id: 'q-bnd-1', chapterId: 'bonding', subject: 'chemistry', topic: 'Chemistry · Chemical Bonding',
+    pattern: 'Molecular orbital bond order', format: 'Matching', level: 2, prob: 89, yrs: 10,
     stem: 'Which species is both paramagnetic and has bond order 2.5 according to Molecular Orbital Theory?',
     opts: ['N₂', 'O₂²⁻', 'NO', 'CO'], correct: 2,
     shortcut: 'NO has 15 electrons (unpaired electron → paramagnetic) and bond order (10 − 5) / 2 = 2.5.',
   },
   {
-    id: 'q-pb-1', chapterId: 'pblock', subject: 'chemistry', topic: 'Chemistry · p-Block Elements', prob: 92, yrs: 10,
+    id: 'q-pb-1', chapterId: 'pblock', subject: 'chemistry', topic: 'Chemistry · p-Block Elements',
+    pattern: 'Oxyacid structure & basicity', format: 'Numerical', level: 3, prob: 92, yrs: 10,
     stem: 'The number of P−H bonds present in hypophosphorous acid (H₃PO₂) is:',
     opts: ['0', '1', '2', '3'], correct: 2,
     shortcut: 'H₃PO₂ has one P=O, one P−OH, and two P−H bonds.',
   },
   {
-    id: 'q-coord-1', chapterId: 'coord', subject: 'mathematics', topic: 'Maths · Coordinate Geometry', prob: 95, yrs: 10,
+    id: 'q-coord-1', chapterId: 'coord', subject: 'mathematics', topic: 'Maths · Coordinate Geometry',
+    pattern: 'Conic tangents in slope form', format: 'One or more', level: 4, prob: 95, yrs: 10,
     stem: 'If the tangent to y² = 12x is perpendicular to x + 2y = 5, what is the point of contact?',
     opts: ['(3/4, 3)', '(3, -6)', '(12, 12)', '(3, 6)'], correct: 0,
     shortcut: 'For y² = 4ax (a = 3) with tangent slope m = 2, point is (a/m², 2a/m) = (3/4, 3).',
   },
   {
-    id: 'q-prob-1', chapterId: 'prob', subject: 'mathematics', topic: 'Maths · Statistics & Probability', prob: 89, yrs: 10,
+    id: 'q-prob-1', chapterId: 'prob', subject: 'mathematics', topic: 'Maths · Statistics & Probability',
+    pattern: 'Conditional probability & Bayes', format: 'Numerical', level: 2, prob: 89, yrs: 10,
     stem: 'Two fair dice are thrown simultaneously. What is the probability of getting a sum greater than 9?',
     opts: ['1/6', '1/12', '5/36', '1/9'], correct: 0,
     shortcut: 'Sums > 9 are 10 (3), 11 (2), 12 (1) → 6/36 = 1/6.',
   },
   {
-    id: 'q-thm-1', chapterId: 'thermo', subject: 'physics', topic: 'Physics · Thermodynamics', prob: 88, yrs: 10,
+    id: 'q-thm-1', chapterId: 'thermo', subject: 'physics', topic: 'Physics · Thermodynamics',
+    pattern: 'Isothermal & adiabatic PV work', format: 'Matching', level: 4, prob: 88, yrs: 10,
     stem: '2 mol ideal gas expands isothermally & reversibly at 300 K from 2 L to 20 L. Work magnitude (R = 8.314, ln 10 = 2.303):',
     opts: ['5.74 kJ', '22.98 kJ', '11.49 kJ', '8.31 kJ'], correct: 2,
     shortcut: '|W| = nRT ln(V₂/V₁) = 2 × 8.314 × 300 × 2.303 = 11.49 kJ.',
   },
   {
-    id: 'q-int-1', chapterId: 'integral', subject: 'mathematics', topic: 'Maths · Integral Calculus', prob: 90, yrs: 10,
+    id: 'q-int-1', chapterId: 'integral', subject: 'mathematics', topic: 'Maths · Integral Calculus',
+    pattern: 'King’s property definite integrals', format: 'Single MCQ', level: 5, prob: 90, yrs: 10,
     stem: 'Evaluate the definite integral ∫₀^(π/2) [sin x / (sin x + cos x)] dx.',
     opts: ['π/2', 'π/4', 'π', '1'], correct: 1,
     shortcut: 'By King’s property (f(x) + f(π/2 − x) = 1), 2I = π/2 → I = π/4.',
   },
 ];
+
+const PATTERNS = [
+  { id: 'pat-flux', chapterId: 'electro', subject: 'physics', name: 'Dipole torque & Gauss flux', yrs: '10/10 yrs', status: 'practise' },
+  { id: 'pat-lens', chapterId: 'optics', subject: 'physics', name: 'Lens immersion & refraction', yrs: '10/10 yrs', status: 'cracked' },
+  { id: 'pat-iodo', chapterId: 'organic-o', subject: 'chemistry', name: 'Iodoform & Tollens tests', yrs: '9/10 yrs', status: 'cracked' },
+  { id: 'pat-king', chapterId: 'integral', subject: 'mathematics', name: 'King’s property definite integrals', yrs: '10/10 yrs', status: 'practise' },
+];
+
+const formatLevels = {
+  'Single MCQ': 3,
+  'One or more': 2,
+  'Numerical': 3,
+  'Matching': 2,
+};
 
 const SUBJ_COLOR = { physics: '#2563eb', chemistry: '#c84b1a', mathematics: '#15803d' };
 const SUBJ_LABEL = { physics: 'Physics', chemistry: 'Chemistry', mathematics: 'Maths' };
@@ -97,7 +123,8 @@ const DOT_CLASS = { physics: 'dot-phys', chemistry: 'dot-chem', mathematics: 'do
 // Global Live State
 let baseOdds = 68;
 let pacePerWeek = 4;
-let activeTab = 'builder';
+let activeTab = 'starter';
+let starterExam = 'adv';
 let bubbleFilter = 'all';
 let matrixFilter = 'all';
 let examType = 'adv';
@@ -125,6 +152,7 @@ function syncGlobalOdds() {
   }
   renderCutoffCurve();
   renderSubjectBars();
+  renderStarterDiagnostics();
 }
 
 // ==================== WORKSPACE TABS & NAVIGATION ====================
@@ -133,7 +161,7 @@ function setWorkspaceTab(tab) {
   document.querySelectorAll('.studio-tabs [data-tab]').forEach((b) => {
     b.setAttribute('aria-selected', String(b.dataset.tab === tab));
   });
-  ['builder', 'odds', 'quick'].forEach((name) => {
+  ['starter', 'builder', 'odds', 'quick'].forEach((name) => {
     const panel = document.getElementById(`tab-${name}`);
     if (panel) panel.hidden = name !== tab;
   });
@@ -149,43 +177,142 @@ document.querySelectorAll('[data-jump-tab]').forEach((a) => {
   a.addEventListener('click', () => setWorkspaceTab(a.dataset.jumpTab));
 });
 
+document.getElementById('hero-starter-btn').addEventListener('click', () => {
+  setWorkspaceTab('starter');
+  document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+});
+
 document.getElementById('hero-build-btn').addEventListener('click', () => {
   setWorkspaceTab('builder');
   document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
 });
 
-document.getElementById('hero-quick-btn').addEventListener('click', () => {
-  setWorkspaceTab('quick');
-  document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+document.getElementById('top-start-mock').addEventListener('click', () => launchBuilderMock());
+document.getElementById('pass-start-btn').addEventListener('click', () => launchBuilderMock());
+
+// ==================== STARTER DIAGNOSTIC (SOUL OF #/start) ====================
+document.querySelectorAll('[data-starter-exam]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    starterExam = btn.dataset.starterExam;
+    document.querySelectorAll('[data-starter-exam]').forEach((x) => x.setAttribute('aria-selected', String(x === btn)));
+    const mins = starterExam === 'main' ? 25 : 30;
+    document.querySelectorAll('.starter-dur').forEach((el) => {
+      el.textContent = `10 questions · ${mins} minutes`;
+    });
+  });
 });
 
-document.getElementById('top-start-mock').addEventListener('click', () => {
-  launchBuilderMock();
+document.querySelectorAll('[data-starter-subj]').forEach((card) => {
+  card.addEventListener('click', () => {
+    const subj = card.dataset.starterSubj;
+    const examLabel = starterExam === 'main' ? 'JEE Main' : 'JEE Advanced';
+    startDynamicMock({
+      title: `${examLabel} Starter · ${SUBJ_LABEL[subj]}`,
+      subject: subj,
+      chapterIds: [],
+      count: 10,
+      isStarter: true,
+    });
+  });
 });
 
-document.getElementById('pass-start-btn').addEventListener('click', () => {
-  launchBuilderMock();
-});
+function renderLadderInto(elId) {
+  const host = document.getElementById(elId);
+  if (!host) return;
+  host.innerHTML = Object.entries(formatLevels).map(([fmt, lvl]) => `
+    <div class="ladder-row">
+      <span>${fmt}</span>
+      <div class="ladder-segs" aria-label="${fmt} Level ${lvl} of 5">
+        ${[1, 2, 3, 4, 5].map((n) => `<span class="lseg ${n <= lvl ? 'is-on' : ''}"></span>`).join('')}
+      </div>
+      <span class="num muted">L${lvl} / L5</span>
+    </div>`).join('');
+}
 
-// ==================== INTERACTIVE BUBBLE CANVAS ====================
+function renderStarterDiagnostics() {
+  renderLadderInto('starter-ladder');
+  const pHost = document.getElementById('starter-patterns');
+  if (!pHost) return;
+  pHost.innerHTML = PATTERNS.map((p) => `
+    <div class="pat-row">
+      <div>
+        <div class="pat-name">${p.name}</div>
+        <div class="pat-meta num">${SUBJ_LABEL[p.subject]} · ${p.yrs}</div>
+      </div>
+      <div class="pat-right">
+        <span class="pat-badge ${p.status === 'cracked' ? 'is-cracked' : 'is-practise'}">${p.status === 'cracked' ? 'Cracked' : 'Practise'}</span>
+        <button class="btn btn-paper btn-sm" type="button" data-pat-mock="${p.id}">Mock</button>
+      </div>
+    </div>`).join('');
+
+  pHost.querySelectorAll('[data-pat-mock]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const pat = PATTERNS.find((x) => x.id === b.dataset.patMock);
+      if (!pat) return;
+      startDynamicMock({
+        title: `Pattern Mock · ${pat.name}`,
+        subject: pat.subject,
+        chapterIds: [pat.chapterId],
+        count: 5,
+      });
+    });
+  });
+}
+
+// ==================== ZERO-OVERLAP INTERACTIVE BUBBLE CANVAS ====================
 const bubbleStage = document.getElementById('bubble-stage');
 const bubbleCanvas = document.getElementById('bubble-canvas');
 const bCtx = bubbleCanvas.getContext('2d');
 const bubbleTip = document.getElementById('bubble-tip');
 
-const bubbles = CHAPTERS.map((ch, i) => ({
+const bubbles = CHAPTERS.map((ch) => ({
   ...ch,
-  x: 160 + (i % 4) * 140,
-  y: 90 + Math.floor(i / 4) * 110,
-  vx: 0,
-  vy: 0,
-  r: 36 + ((ch.prob - 86) * 2.4),
-  targetR: 36 + ((ch.prob - 86) * 2.4),
+  x: 100,
+  y: 100,
+  tx: 100,
+  ty: 100,
+  r: 42,
 }));
 
 let hoveredBubble = null;
 let stageW = 720;
 let stageH = 416;
+
+function computeBubbleTargets() {
+  const visible = bubbles.filter((b) => bubbleFilter === 'all' || b.subject === bubbleFilter);
+  if (!visible.length || !stageW || !stageH) return;
+
+  const cols = visible.length <= 4 ? visible.length : visible.length <= 6 ? 3 : 4;
+  const rows = Math.ceil(visible.length / cols);
+  const padX = 28;
+  const padTop = 24;
+  const padBot = 40;
+  const availW = Math.max(220, stageW - padX * 2);
+  const availH = Math.max(220, stageH - padTop - padBot);
+
+  const cellW = availW / cols;
+  const cellH = availH / rows;
+  const maxAllowedR = Math.min(cellW, cellH) * 0.43;
+  const minR = Math.max(26, maxAllowedR * 0.78);
+
+  visible.forEach((b, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const ratio = (b.prob - 86) / 10;
+    b.r = Math.min(maxAllowedR, minR + ratio * (maxAllowedR - minR));
+    const staggerX = cols === 4 && row % 2 === 1 ? 10 : cols === 4 && row % 2 === 0 ? -10 : 0;
+    b.tx = padX + cellW * (col + 0.5) + staggerX;
+    b.ty = padTop + cellH * (row + 0.5);
+  });
+
+  // Snap closer when entering view to avoid crowding from previous filter
+  visible.forEach((b) => {
+    if (b.x === 100 && b.y === 100) {
+      b.x = b.tx;
+      b.y = b.ty;
+    }
+  });
+}
 
 function resizeBubbles() {
   const rect = bubbleStage.getBoundingClientRect();
@@ -196,52 +323,51 @@ function resizeBubbles() {
   bubbleCanvas.width = stageW * dpr;
   bubbleCanvas.height = stageH * dpr;
   bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  computeBubbleTargets();
 }
 window.addEventListener('resize', resizeBubbles);
 
 function tickBubbles() {
   if (!document.getElementById('tab-builder').hidden && stageW > 0 && stageH > 0) {
     const visible = bubbles.filter((b) => bubbleFilter === 'all' || b.subject === bubbleFilter);
-    const scaleFactor = stageW < 520 ? 0.78 : 1;
+    computeBubbleTargets();
 
+    // Smooth ease toward clean non-overlapping grid coordinates
     visible.forEach((b) => {
-      b.targetR = (35 + (b.prob - 86) * 2.35) * scaleFactor;
-      b.r += (b.targetR - b.r) * 0.14;
-      const cx = stageW * 0.5;
-      const cy = stageH * 0.48;
-      b.vx += (cx - b.x) * 0.0028;
-      b.vy += (cy - b.y) * 0.0036;
+      b.x += (b.tx - b.x) * 0.16;
+      b.y += (b.ty - b.y) * 0.16;
     });
 
-    for (let i = 0; i < visible.length; i++) {
-      for (let j = i + 1; j < visible.length; j++) {
-        const a = visible[i];
-        const b = visible[j];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const dist = Math.hypot(dx, dy) || 0.001;
-        const minDist = a.r + b.r + 12;
-        if (dist < minDist) {
-          const push = ((minDist - dist) / minDist) * 0.42;
-          const nx = dx / dist;
-          const ny = dy / dist;
-          a.vx -= nx * push;
-          a.vy -= ny * push;
-          b.vx += nx * push;
-          b.vy += ny * push;
+    // Strict geometric separation guarantee (4 passes)
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 0; i < visible.length; i++) {
+        for (let j = i + 1; j < visible.length; j++) {
+          const a = visible[i];
+          const b = visible[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.001;
+          const minDist = a.r + b.r + 12;
+          if (dist < minDist) {
+            const overlap = (minDist - dist) * 0.52;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+          }
         }
       }
+      visible.forEach((b) => {
+        b.x = clamp(b.x, b.r + 14, stageW - b.r - 14);
+        b.y = clamp(b.y, b.r + 14, stageH - b.r - 34);
+      });
     }
-
-    visible.forEach((b) => {
-      b.vx *= 0.82;
-      b.vy *= 0.82;
-      b.x = clamp(b.x + b.vx, b.r + 16, stageW - b.r - 16);
-      b.y = clamp(b.y + b.vy, b.r + 16, stageH - b.r - 32);
-    });
 
     bCtx.clearRect(0, 0, stageW, stageH);
 
+    const small = stageW < 520;
     visible.forEach((b) => {
       const sel = selectedTopics.has(b.id);
       const hov = hoveredBubble && hoveredBubble.id === b.id;
@@ -259,7 +385,7 @@ function tickBubbles() {
 
       if (sel) {
         bCtx.beginPath();
-        bCtx.arc(b.x + b.r * 0.62, b.y - b.r * 0.62, 5.5, 0, Math.PI * 2);
+        bCtx.arc(b.x + b.r * 0.64, b.y - b.r * 0.64, 5, 0, Math.PI * 2);
         bCtx.fillStyle = '#c84b1a';
         bCtx.fill();
       }
@@ -267,11 +393,11 @@ function tickBubbles() {
       bCtx.textAlign = 'center';
       bCtx.textBaseline = 'middle';
       bCtx.fillStyle = '#1f1b16';
-      bCtx.font = `500 ${scaleFactor < 1 ? 11 : 12.5}px "Instrument Sans", sans-serif`;
+      bCtx.font = `500 ${small || b.r < 38 ? 11 : 12.5}px "Instrument Sans", sans-serif`;
       bCtx.fillText(b.short, b.x, b.y - 7);
 
       bCtx.fillStyle = sel ? '#c84b1a' : '#7b7266';
-      bCtx.font = `500 ${scaleFactor < 1 ? 10 : 11.5}px "JetBrains Mono", monospace`;
+      bCtx.font = `500 ${small || b.r < 38 ? 10 : 11.5}px "JetBrains Mono", monospace`;
       bCtx.fillText(`${b.prob}%`, b.x, b.y + 10);
       bCtx.restore();
     });
@@ -286,7 +412,7 @@ function findBubbleAt(clientX, clientY) {
   const visible = bubbles.filter((b) => bubbleFilter === 'all' || b.subject === bubbleFilter);
   for (let i = visible.length - 1; i >= 0; i--) {
     const b = visible[i];
-    if (Math.hypot(mx - b.x, my - b.y) <= b.r) return { b, mx, my };
+    if (Math.hypot(mx - b.x, my - b.y) <= b.r) return b;
   }
   return null;
 }
@@ -294,12 +420,12 @@ function findBubbleAt(clientX, clientY) {
 bubbleCanvas.addEventListener('pointermove', (e) => {
   const hit = findBubbleAt(e.clientX, e.clientY);
   if (hit) {
-    hoveredBubble = hit.b;
+    hoveredBubble = hit;
     bubbleCanvas.style.cursor = 'pointer';
     bubbleTip.hidden = false;
-    bubbleTip.textContent = `${hit.b.name} · ${hit.b.yrs}/10 yrs · ${hit.b.qs} Qs`;
-    const tx = clamp(hit.b.x - 70, 12, Math.max(12, stageW - 250));
-    const ty = hit.b.y - hit.b.r - 36 < 8 ? hit.b.y + hit.b.r + 8 : hit.b.y - hit.b.r - 36;
+    bubbleTip.textContent = `${hit.name} · ${hit.yrs}/10 yrs · ${hit.qs} Qs`;
+    const tx = clamp(hit.x - 80, 12, Math.max(12, stageW - 260));
+    const ty = hit.y - hit.r - 36 < 8 ? hit.y + hit.r + 8 : hit.y - hit.r - 36;
     bubbleTip.style.left = `${tx}px`;
     bubbleTip.style.top = `${ty}px`;
   } else {
@@ -317,14 +443,9 @@ bubbleCanvas.addEventListener('pointerleave', () => {
 bubbleCanvas.addEventListener('click', (e) => {
   const hit = findBubbleAt(e.clientX, e.clientY);
   if (!hit) return;
-  const id = hit.b.id;
-  if (selectedTopics.has(id) && selectedTopics.size > 1) {
-    selectedTopics.delete(id);
-  } else {
-    selectedTopics.add(id);
-  }
-  hit.b.vx += (Math.random() - 0.5) * 1.4;
-  hit.b.vy -= 1.2;
+  const id = hit.id;
+  if (selectedTopics.has(id) && selectedTopics.size > 1) selectedTopics.delete(id);
+  else selectedTopics.add(id);
   renderMockStrip();
 });
 
@@ -358,6 +479,7 @@ document.querySelectorAll('[data-bsubj]').forEach((btn) => {
     document.querySelectorAll('[data-bsubj]').forEach((x) => x.setAttribute('aria-selected', String(x === btn)));
     const matching = CHAPTERS.filter((c) => bubbleFilter === 'all' || c.subject === bubbleFilter);
     selectedTopics = new Set(matching.slice(0, 2).map((c) => c.id));
+    computeBubbleTargets();
     renderMockStrip();
   });
 });
@@ -425,33 +547,19 @@ function renderCutoffCurve() {
     noteEl.innerHTML = `${pacePerWeek} mock${pacePerWeek === 1 ? '' : 's'}/wk reaches ${proj}% — raise pace to 3+/wk to clear the 90% IIT cutoff.`;
   }
 
-  const W = 760;
-  const H = 280;
-  const padL = 52;
-  const padR = 32;
-  const padT = 26;
-  const padB = 38;
-  const innerW = W - padL - padR;
-  const innerH = H - padT - padB;
-  const minY = 50;
-  const maxY = 100;
-
+  const W = 760, H = 280, padL = 52, padR = 32, padT = 26, padB = 38;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
   const toX = (idx) => padL + (idx / (vals.length - 1)) * innerW;
-  const toY = (v) => padT + ((maxY - v) / (maxY - minY)) * innerH;
-
+  const toY = (v) => padT + ((100 - v) / 50) * innerH;
   const pts = vals.map((v, i) => ({ x: toX(i), y: toY(v), v }));
 
   let pathD = `M ${pts[0].x} ${pts[0].y}`;
   for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i];
-    const p1 = pts[i + 1];
-    const cx = (p0.x + p1.x) / 2;
+    const p0 = pts[i], p1 = pts[i + 1], cx = (p0.x + p1.x) / 2;
     pathD += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
   }
   const areaD = `${pathD} L ${pts[pts.length - 1].x} ${padT + innerH} L ${pts[0].x} ${padT + innerH} Z`;
-
-  const yIIT = toY(90);
-  const yNIT = toY(78);
+  const yIIT = toY(90), yNIT = toY(78);
 
   const grids = [50, 70, 90, 100].map((v) => {
     const y = toY(v);
@@ -474,24 +582,21 @@ function renderCutoffCurve() {
     ${grids}
     <line x1="${padL}" y1="${yNIT}" x2="${W - padR}" y2="${yNIT}" stroke="rgba(31,27,22,0.22)" stroke-width="1" stroke-dasharray="4 4"/>
     <text x="${W - padR}" y="${yNIT - 6}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#7b7266">78% NIT cutoff</text>
-
     <line x1="${padL}" y1="${yIIT}" x2="${W - padR}" y2="${yIIT}" stroke="#1f1b16" stroke-width="1.5" stroke-dasharray="6 5"/>
     <text x="${W - padR}" y="${yIIT - 7}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#1f1b16">90% IIT cutoff</text>
-
     <path d="${areaD}" fill="${fillCol}"/>
     <path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="2.75" stroke-linecap="round"/>
     ${dots}
-    ${xLabels}
-  `;
+    ${xLabels}`;
 }
 
 function renderSubjectBars() {
   const host = document.getElementById('curve-subj-strip');
   if (!host) return;
   const rows = [
-    { key: 'physics', name: 'Physics', val: subjReadiness.physics, color: '#2563eb' },
-    { key: 'chemistry', name: 'Chemistry', val: subjReadiness.chemistry, color: '#c84b1a' },
-    { key: 'mathematics', name: 'Maths', val: subjReadiness.mathematics, color: '#15803d' },
+    { name: 'Physics', val: subjReadiness.physics, color: '#2563eb' },
+    { name: 'Chemistry', val: subjReadiness.chemistry, color: '#c84b1a' },
+    { name: 'Maths', val: subjReadiness.mathematics, color: '#15803d' },
   ];
   host.innerHTML = rows.map((r) => `
     <div class="sbar-row">
@@ -507,15 +612,9 @@ document.getElementById('pace-slider').addEventListener('input', (e) => {
 });
 
 document.getElementById('curve-weak-btn').addEventListener('click', () => {
-  const entries = Object.entries(subjReadiness).sort((a, b) => a[1] - b[1]);
-  const weakSubj = entries[0][0];
-  const topWeakChapter = CHAPTERS.find((c) => c.subject === weakSubj) || CHAPTERS[0];
-  startDynamicMock({
-    title: `Target Weakest · ${topWeakChapter.name}`,
-    subject: weakSubj,
-    chapterIds: [topWeakChapter.id],
-    count: 10,
-  });
+  const weakSubj = Object.entries(subjReadiness).sort((a, b) => a[1] - b[1])[0][0];
+  const topCh = CHAPTERS.find((c) => c.subject === weakSubj) || CHAPTERS[0];
+  startDynamicMock({ title: `Target Weakest · ${topCh.name}`, subject: weakSubj, chapterIds: [topCh.id], count: 10 });
 });
 
 // ==================== QUICK QUESTION PANEL ====================
@@ -526,7 +625,7 @@ function renderQuickQuestion() {
   const q = QUICK_DECK[qqIdx];
   document.getElementById('qq-dot').className = `dot ${DOT_CLASS[q.subject]}`;
   document.getElementById('qq-topic').textContent = q.topic;
-  document.getElementById('qq-prob').textContent = `${q.prob}% repeat · ${q.yrs}/10 yrs`;
+  document.getElementById('qq-prob').textContent = `Level ${q.level} · ${q.prob}% repeat · ${q.yrs}/10 yrs`;
   document.getElementById('qq-count').textContent = `${qqIdx + 1} of ${QUICK_DECK.length}`;
   document.getElementById('qq-stem').textContent = q.stem;
   document.getElementById('qq-feedback').hidden = true;
@@ -559,6 +658,7 @@ function answerQuickQuestion(pick) {
   if (ok) {
     baseOdds = clamp(baseOdds + 2, 40, 96);
     subjReadiness[q.subject] = clamp(subjReadiness[q.subject] + 3, 35, 97);
+    formatLevels[q.format] = clamp(Math.max(formatLevels[q.format], q.level), 1, 5);
   } else {
     baseOdds = clamp(baseOdds - 1, 40, 96);
   }
@@ -572,12 +672,7 @@ function answerQuickQuestion(pick) {
 
   document.getElementById('qq-mock-topic').onclick = () => {
     const ch = CHAPTERS.find((c) => c.id === q.chapterId);
-    startDynamicMock({
-      title: `Topic Mock · ${ch?.name || q.topic}`,
-      subject: q.subject,
-      chapterIds: [q.chapterId],
-      count: 10,
-    });
+    startDynamicMock({ title: `Topic Mock · ${ch?.name || q.topic}`, subject: q.subject, chapterIds: [q.chapterId], count: 10 });
   };
 }
 
@@ -586,7 +681,6 @@ document.getElementById('qq-next').addEventListener('click', () => {
   renderQuickQuestion();
 });
 
-// Keyboard shortcuts for Quick Question & CBT Exam
 window.addEventListener('keydown', (e) => {
   if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
   if (!['1', '2', '3', '4'].includes(e.key)) return;
@@ -602,10 +696,7 @@ window.addEventListener('keydown', (e) => {
 
 // ==================== 10-YEAR DOT MATRIX ====================
 function renderDotMatrix() {
-  const rows = CHAPTERS
-    .filter((c) => matrixFilter === 'all' || c.subject === matrixFilter)
-    .slice(0, 8);
-
+  const rows = CHAPTERS.filter((c) => matrixFilter === 'all' || c.subject === matrixFilter).slice(0, 8);
   const tbody = document.getElementById('dot-matrix');
   tbody.innerHTML = rows.map((c) => `
     <tr>
@@ -626,12 +717,7 @@ function renderDotMatrix() {
   tbody.querySelectorAll('[data-mdrill]').forEach((b) => {
     b.addEventListener('click', () => {
       const ch = CHAPTERS.find((x) => x.id === b.dataset.mdrill);
-      startDynamicMock({
-        title: `Topic Mock · ${ch?.name || ''}`,
-        subject: ch?.subject || 'all',
-        chapterIds: ch ? [ch.id] : [],
-        count: 10,
-      });
+      startDynamicMock({ title: `Topic Mock · ${ch?.name || ''}`, subject: ch?.subject || 'all', chapterIds: ch ? [ch.id] : [], count: 10 });
     });
   });
 }
@@ -664,13 +750,13 @@ document.querySelectorAll('[data-bill]').forEach((btn) => {
   });
 });
 
-// ==================== FULL-SCREEN DYNAMIC CBT EXAM ====================
+// ==================== FULL-SCREEN DYNAMIC CBT EXAM & RESULTS ====================
 let examTitle = 'Dynamic mock';
 let examQueue = [...QUESTION_BANK];
 let examIdx = 0;
 let examAnswers = [];
 let examFlags = [];
-let examSecs = 1200;
+let examSecs = 1800;
 let examTick = null;
 
 function setAppScreen(screen) {
@@ -682,8 +768,13 @@ function setAppScreen(screen) {
   window.scrollTo(0, 0);
 }
 
-function buildQueue(subject = 'all', chapterIds = []) {
+function buildQueue(subject = 'all', chapterIds = [], isStarter = false) {
   const chSet = new Set(chapterIds);
+  if (isStarter) {
+    const subjMatch = QUESTION_BANK.filter((q) => subject === 'all' || q.subject === subject).sort((a, b) => a.level - b.level);
+    const rest = QUESTION_BANK.filter((q) => q.subject !== subject).sort((a, b) => a.level - b.level);
+    return [...subjMatch, ...rest];
+  }
   return [...QUESTION_BANK].sort((a, b) => {
     const scoreA = (chSet.has(a.chapterId) ? 200 : 0) + (subject !== 'all' && a.subject === subject ? 100 : 0) + a.prob;
     const scoreB = (chSet.has(b.chapterId) ? 200 : 0) + (subject !== 'all' && b.subject === subject ? 100 : 0) + b.prob;
@@ -691,13 +782,13 @@ function buildQueue(subject = 'all', chapterIds = []) {
   });
 }
 
-function startDynamicMock({ title = 'Dynamic mock', subject = 'all', chapterIds = [], count = 10 } = {}) {
+function startDynamicMock({ title = 'Dynamic mock', subject = 'all', chapterIds = [], count = 10, isStarter = false } = {}) {
   examTitle = title;
-  examQueue = buildQueue(subject, chapterIds);
+  examQueue = buildQueue(subject, chapterIds, isStarter);
   examIdx = 0;
   examAnswers = new Array(count).fill(null);
   examFlags = new Array(count).fill(false);
-  examSecs = count >= 54 ? 10800 : count >= 10 ? 1200 : 600;
+  examSecs = isStarter ? (starterExam === 'main' ? 1500 : 1800) : count >= 54 ? 10800 : count >= 10 ? 1200 : 600;
 
   if (examTick) clearInterval(examTick);
   examTick = setInterval(() => {
@@ -717,7 +808,7 @@ function renderExamQuestion() {
   document.getElementById('exam-q-pos').textContent = `Q${examIdx + 1} of ${examAnswers.length}`;
   document.getElementById('exam-dot').className = `dot ${DOT_CLASS[q.subject]}`;
   document.getElementById('exam-subj').textContent = q.topic;
-  document.getElementById('exam-prob').textContent = `${q.prob}% repeat · +4 / -1`;
+  document.getElementById('exam-prob').textContent = `Level ${q.level} · ${q.format} · ${q.prob}% repeat · +4 / -1`;
   document.getElementById('exam-stem').textContent = q.stem;
 
   const optsEl = document.getElementById('exam-opts');
@@ -749,30 +840,16 @@ function renderExamQuestion() {
   });
 }
 
-document.getElementById('exam-clear').addEventListener('click', () => {
-  examAnswers[examIdx] = null;
-  renderExamQuestion();
-});
-
-document.getElementById('exam-flag').addEventListener('click', () => {
-  examFlags[examIdx] = !examFlags[examIdx];
-  renderExamQuestion();
-});
-
-document.getElementById('exam-next').addEventListener('click', () => {
-  examIdx = (examIdx + 1) % examAnswers.length;
-  renderExamQuestion();
-});
-
-document.getElementById('exam-exit').addEventListener('click', () => {
-  if (examTick) clearInterval(examTick);
-  setAppScreen('landing');
-});
+document.getElementById('exam-clear').addEventListener('click', () => { examAnswers[examIdx] = null; renderExamQuestion(); });
+document.getElementById('exam-flag').addEventListener('click', () => { examFlags[examIdx] = !examFlags[examIdx]; renderExamQuestion(); });
+document.getElementById('exam-next').addEventListener('click', () => { examIdx = (examIdx + 1) % examAnswers.length; renderExamQuestion(); });
+document.getElementById('exam-exit').addEventListener('click', () => { if (examTick) clearInterval(examTick); setAppScreen('landing'); });
 
 document.getElementById('exam-submit').addEventListener('click', () => {
   if (examTick) clearInterval(examTick);
   let total = 0, right = 0, wrong = 0;
   let missedChapterId = null;
+  const patternHits = [];
 
   const rowsHtml = examAnswers.map((pick, i) => {
     const q = examQueue[i % examQueue.length];
@@ -783,12 +860,19 @@ document.getElementById('exam-submit').addEventListener('click', () => {
       right += 1;
       total += 4;
       subjReadiness[q.subject] = clamp(subjReadiness[q.subject] + 2, 35, 97);
-      return `<div class="res-row is-ok"><strong>Q${i + 1} · ${q.topic} — Correct (+4)</strong><span>${q.shortcut}</span></div>`;
+      formatLevels[q.format] = clamp(Math.max(formatLevels[q.format], q.level), 1, 5);
+      patternHits.push({ name: q.pattern, ok: true });
+      const pat = PATTERNS.find((p) => p.chapterId === q.chapterId);
+      if (pat) pat.status = 'cracked';
+      return `<div class="res-row is-ok"><strong>Q${i + 1} · ${q.topic} (Level ${q.level}) — Correct (+4)</strong><span>${q.shortcut}</span></div>`;
     }
     wrong += 1;
     total -= 1;
     if (!missedChapterId) missedChapterId = q.chapterId;
-    return `<div class="res-row is-bad"><strong>Q${i + 1} · ${q.topic} — Wrong (-1)</strong><span>${q.shortcut}</span></div>`;
+    patternHits.push({ name: q.pattern, ok: false });
+    const pat = PATTERNS.find((p) => p.chapterId === q.chapterId);
+    if (pat) pat.status = 'practise';
+    return `<div class="res-row is-bad"><strong>Q${i + 1} · ${q.topic} (Level ${q.level}) — Wrong (-1)</strong><span>${q.shortcut}</span></div>`;
   }).join('');
 
   const beforeOdds = baseOdds;
@@ -808,24 +892,41 @@ document.getElementById('exam-submit').addEventListener('click', () => {
   rFill.style.width = `${baseOdds}%`;
   rFill.classList.toggle('is-cutoff', baseOdds >= 90);
 
+  const uniquePatterns = [];
+  const seenP = new Set();
+  patternHits.forEach((p) => { if (!seenP.has(p.name)) { seenP.add(p.name); uniquePatterns.push(p); } });
+  const patternListHtml = (uniquePatterns.length ? uniquePatterns : PATTERNS.slice(0, 3).map((p) => ({ name: p.name, ok: p.status === 'cracked' })))
+    .slice(0, 4)
+    .map((p) => `
+      <div class="pat-row">
+        <span class="pat-name">${p.name}</span>
+        <span class="pat-badge ${p.ok ? 'is-cracked' : 'is-practise'}">${p.ok ? 'Cracked' : 'To practise'}</span>
+      </div>`).join('');
+
+  document.getElementById('res-insights').innerHTML = `
+    <div class="diag-panel">
+      <div class="diag-head"><h3>Patterns cracked vs to practise</h3><span class="muted num">From this test</span></div>
+      <div class="pat-rows">${patternListHtml}</div>
+    </div>
+    <div class="diag-panel">
+      <div class="diag-head"><h3>Your level in each question type</h3><span class="muted num">L1 → L5</span></div>
+      <div class="ladder-rows" id="res-ladder"></div>
+    </div>`;
+  renderLadderInto('res-ladder');
+
   document.getElementById('res-list').innerHTML = rowsHtml;
 
   const retryChapter = CHAPTERS.find((c) => c.id === missedChapterId) || CHAPTERS[0];
   const fixBtn = document.getElementById('res-fix-btn');
-  fixBtn.textContent = missedChapterId ? `Mock ${retryChapter.short}` : 'Try another mock';
-  fixBtn.onclick = () => startDynamicMock({
-    title: `Targeted Retry · ${retryChapter.name}`,
-    subject: retryChapter.subject,
-    chapterIds: [retryChapter.id],
-    count: 5,
-  });
+  fixBtn.textContent = missedChapterId ? `Mock ${retryChapter.short}` : 'Mock next pattern';
+  fixBtn.onclick = () => startDynamicMock({ title: `Targeted Retry · ${retryChapter.name}`, subject: retryChapter.subject, chapterIds: [retryChapter.id], count: 5 });
 
   setAppScreen('results');
 });
 
 document.getElementById('res-back-btn').addEventListener('click', () => {
   setAppScreen('landing');
-  setWorkspaceTab('odds');
+  setWorkspaceTab('starter');
   document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
 });
 

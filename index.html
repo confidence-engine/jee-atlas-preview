@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JEE Atlas — Know what repeats. Cross the cutoff.</title>
-  <meta name="description" content="Subject and topic dynamic mocks from 10 years of JEE papers, with live selection probability after every test.">
+  <title>JEE Atlas — Know what repeats. See where you stand.</title>
+  <meta name="description" content="Start with 10 free past JEE questions—no account needed—or build subject &amp; topic dynamic mocks with live selection odds.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <header class="topbar" id="topbar">
@@ -50,11 +50,11 @@
 
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <h1>Know what repeats. Cross the cutoff.</h1>
-          <p class="hero-lead">Subject and topic dynamic mocks from 10 years of JEE papers, with live selection probability after every test.</p>
+          <h1>Know what repeats. See where you stand.</h1>
+          <p class="hero-lead">Start with 10 free past JEE questions—no account needed—or build unlimited topic dynamic mocks with live selection odds.</p>
           <div class="hero-actions">
-            <button class="btn btn-ink" type="button" id="hero-build-btn">Build a dynamic mock</button>
-            <button class="btn btn-paper" type="button" id="hero-quick-btn">Try a live question</button>
+            <button class="btn btn-ink" type="button" id="hero-starter-btn">Start 10-question check</button>
+            <button class="btn btn-paper" type="button" id="hero-build-btn">Build a dynamic mock</button>
           </div>
         </div>
       </div>
@@ -66,8 +66,9 @@
         <div class="studio-window">
           <div class="studio-head">
             <div class="studio-tabs" role="tablist" aria-label="Workspace modes">
-              <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="builder">Topic mock builder</button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="odds">Selection probability</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="starter">Starter test</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="builder">Dynamic mocks</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="odds">Selection odds</button>
               <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="quick">Quick question</button>
             </div>
 
@@ -83,8 +84,69 @@
             </div>
           </div>
 
-          <!-- PANEL 1: TOPIC MOCK BUILDER (BUBBLE MAP + MOCK STRIP) -->
-          <div class="studio-body" id="tab-builder">
+          <!-- PANEL 1: STARTER DIAGNOSTIC (SOUL OF #/start) -->
+          <div class="studio-body" id="tab-starter">
+            <div class="starter-head">
+              <div>
+                <h2 class="starter-title">10 questions. See exactly where you stand.</h2>
+                <p class="starter-sub">10 past JEE questions, easy to hard · Worked steps, question-type level, and cracked patterns · Free, no account needed.</p>
+              </div>
+              <div class="seg-bar" role="tablist" aria-label="Starter exam">
+                <button type="button" role="tab" aria-selected="false" data-starter-exam="main">JEE Main</button>
+                <button type="button" role="tab" aria-selected="true" data-starter-exam="adv">JEE Advanced</button>
+              </div>
+            </div>
+
+            <div class="starter-cards">
+              <button type="button" class="starter-card starter-card--phys" data-starter-subj="physics">
+                <div class="starter-card-top">
+                  <span class="starter-subj"><i class="dot dot-phys"></i>Physics</span>
+                  <svg class="starter-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </div>
+                <strong class="starter-cta-label">Start Physics</strong>
+                <span class="starter-dur num">10 questions · 30 minutes</span>
+              </button>
+
+              <button type="button" class="starter-card starter-card--chem" data-starter-subj="chemistry">
+                <div class="starter-card-top">
+                  <span class="starter-subj"><i class="dot dot-chem"></i>Chemistry</span>
+                  <svg class="starter-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </div>
+                <strong class="starter-cta-label">Start Chemistry</strong>
+                <span class="starter-dur num">10 questions · 30 minutes</span>
+              </button>
+
+              <button type="button" class="starter-card starter-card--math" data-starter-subj="mathematics">
+                <div class="starter-card-top">
+                  <span class="starter-subj"><i class="dot dot-math"></i>Mathematics</span>
+                  <svg class="starter-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </div>
+                <strong class="starter-cta-label">Start Mathematics</strong>
+                <span class="starter-dur num">10 questions · 30 minutes</span>
+              </button>
+            </div>
+
+            <div class="starter-lower">
+              <div class="diag-panel">
+                <div class="diag-head">
+                  <h3>How far you reach · L1 to L5</h3>
+                  <span class="muted num">L1 direct → L5 hardest</span>
+                </div>
+                <div class="ladder-rows" id="starter-ladder"></div>
+              </div>
+
+              <div class="diag-panel">
+                <div class="diag-head">
+                  <h3>Most-asked 10-year patterns</h3>
+                  <span class="muted num">Cracked vs to practise</span>
+                </div>
+                <div class="pat-rows" id="starter-patterns"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: TOPIC MOCK BUILDER (BUBBLE MAP + MOCK STRIP) -->
+          <div class="studio-body" id="tab-builder" hidden>
             <div class="builder-grid">
               <div class="bubble-pane">
                 <div class="pane-toolbar">
@@ -150,7 +212,7 @@
             </div>
           </div>
 
-          <!-- PANEL 2: SELECTION PROBABILITY & THE CUTOFF LINE -->
+          <!-- PANEL 3: SELECTION PROBABILITY & THE CUTOFF LINE -->
           <div class="studio-body" id="tab-odds" hidden>
             <div class="curve-top">
               <div class="curve-figures">
@@ -191,7 +253,7 @@
             </div>
           </div>
 
-          <!-- PANEL 3: QUICK QUESTION -->
+          <!-- PANEL 4: QUICK QUESTION -->
           <div class="studio-body" id="tab-quick" hidden>
             <div class="quick-wrap">
               <div class="quick-meta">
@@ -285,12 +347,12 @@
               <div>
                 <div class="plan-name">Starter</div>
                 <div class="plan-price num">₹0</div>
-                <div class="plan-sub">Always free</div>
+                <div class="plan-sub">Free, no sign-up until you save</div>
               </div>
               <ul class="plan-list">
-                <li>Daily high-probability questions</li>
+                <li>10-question starter tests (Main &amp; Adv)</li>
+                <li>Worked steps, L1–L5 level &amp; pattern status</li>
                 <li>2 dynamic topic mocks per week</li>
-                <li>Snapshot selection odds</li>
               </ul>
               <a class="btn btn-paper btn-block" href="#workspace">Continue free</a>
             </article>
@@ -305,7 +367,7 @@
                 <li>Unlimited subject &amp; topic dynamic mocks</li>
                 <li>Full-length Main &amp; Advanced CBT papers</li>
                 <li>Live selection odds &amp; cutoff forecaster</li>
-                <li>Full 10-year question bank &amp; CSV</li>
+                <li>Full 10-year pattern bank &amp; CSV</li>
               </ul>
               <button class="btn btn-accent btn-block" type="button" id="pass-start-btn">Start unlimited mock</button>
             </article>
@@ -323,7 +385,7 @@
         <span class="muted num" id="exam-q-pos">Q1 of 10</span>
       </div>
       <div class="exam-bar-right">
-        <span class="exam-timer num" id="exam-timer">20:00</span>
+        <span class="exam-timer num" id="exam-timer">30:00</span>
         <button class="btn btn-paper btn-sm" type="button" id="exam-exit">Exit</button>
         <button class="btn btn-ink btn-sm" type="button" id="exam-submit">Submit test</button>
       </div>
@@ -336,7 +398,7 @@
             <span class="dot dot-phys" id="exam-dot"></span>
             <strong id="exam-subj">Physics · Optics</strong>
           </div>
-          <span class="muted num" id="exam-prob">93% repeat · +4 / -1</span>
+          <span class="muted num" id="exam-prob">Level 3 · 93% repeat · +4 / -1</span>
         </div>
 
         <p class="quick-stem" id="exam-stem"></p>
@@ -356,7 +418,7 @@
           <h3 class="side-title">Question palette</h3>
           <div class="palette-grid" id="exam-palette"></div>
         </div>
-        <p class="muted" style="font-size:13px; margin:0">Submitting recalculates your live selection odds against the 90% IIT cutoff.</p>
+        <p class="muted" style="font-size:13px; margin:0">Submitting updates your L1–L5 format level, cracked patterns, and live selection odds.</p>
       </aside>
     </div>
   </section>
@@ -367,11 +429,11 @@
       <div class="band-head">
         <div>
           <h2 id="res-title">Mock results</h2>
-          <p class="muted" style="margin:6px 0 0">Updated selection odds and shortcut review.</p>
+          <p class="muted" style="margin:6px 0 0">Worked steps, question-type level, pattern diagnosis, and selection odds update.</p>
         </div>
         <div class="band-controls">
           <button class="btn btn-paper" type="button" id="res-back-btn">Back to workspace</button>
-          <button class="btn btn-accent" type="button" id="res-fix-btn">Mock missed topic</button>
+          <button class="btn btn-accent" type="button" id="res-fix-btn">Mock missed pattern</button>
         </div>
       </div>
 
@@ -389,6 +451,8 @@
         </div>
       </div>
 
+      <div class="res-insights" id="res-insights"></div>
+
       <div class="res-list" id="res-list"></div>
     </div>
   </section>
@@ -404,6 +468,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
